@@ -105,7 +105,7 @@ describe("SermonsPage", () => {
     expect(
       screen.getByRole("heading", {
         level: 1,
-        name: "Messages for growing faith",
+        name: "Sứ điệp nuôi dưỡng đức tin",
       }),
     ).toBeInTheDocument();
     const cards = screen.getAllByRole("article");
@@ -115,16 +115,16 @@ describe("SermonsPage", () => {
     ).toHaveAttribute("href", "/sermons/hope-that-holds");
     expect(within(cards[0]).getByText("Rooted")).toBeInTheDocument();
     expect(within(cards[0]).getByText("Ministry Team")).toBeInTheDocument();
-    expect(within(cards[0]).getByText("August 30, 2026")).toBeInTheDocument();
+    expect(within(cards[0]).getByText("30 tháng 8, 2026")).toBeInTheDocument();
     expect(within(cards[0]).getByRole("img")).toHaveAttribute(
       "alt",
       "A speaker teaching at youth gathering",
     );
     expect(within(cards[1]).queryByText("Rooted")).not.toBeInTheDocument();
-    expect(within(cards[1]).getByText("Watch the message")).toBeInTheDocument();
+    expect(within(cards[1]).getByText("Sứ điệp gần đây")).toBeInTheDocument();
 
     const pagination = screen.getByRole("navigation", {
-      name: "Sermon pages",
+      name: "Các trang bài giảng",
     });
     expect(within(pagination).getByText("Trang 2 / 3")).toBeInTheDocument();
     expect(within(pagination).getByRole("link", { name: /Trước/ })).toHaveAttribute(
@@ -145,9 +145,9 @@ describe("SermonsPage", () => {
 
     render(await renderPage());
 
-    expect(screen.getByText("New sermons are coming")).toBeInTheDocument();
+    expect(screen.getByText("Các bài giảng mới sắp được đăng")).toBeInTheDocument();
     expect(
-      screen.queryByRole("navigation", { name: "Sermon pages" }),
+      screen.queryByRole("navigation", { name: "Các trang bài giảng" }),
     ).not.toBeInTheDocument();
   });
 
@@ -159,8 +159,8 @@ describe("SermonsPage", () => {
 
     render(await renderPage("9"));
 
-    expect(screen.getByText("No sermons on this page")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "View first page" })).toHaveAttribute(
+    expect(screen.getByText("Chưa có bài giảng ở trang này")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Về trang đầu" })).toHaveAttribute(
       "href",
       "/sermons",
     );
@@ -172,9 +172,9 @@ describe("SermonsPage", () => {
     render(await renderPage());
 
     expect(
-      screen.getByText("Sermons are temporarily unavailable"),
+      screen.getByText("Tạm thời chưa xem được bài giảng"),
     ).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Try again" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Thử lại" })).toHaveAttribute(
       "href",
       "/sermons",
     );
@@ -187,17 +187,17 @@ describe("SermonsPage", () => {
       generateMetadata({ searchParams: Promise.resolve({ page: "2" }) }),
     ).resolves.toMatchObject({
       description:
-        "Watch and listen to recent sermons from Jerusalem Youth, with biblical teaching for growing faith and everyday life.",
+        "Xem và lắng nghe những bài giảng gần đây từ Jerusalem Youth, giúp bạn vững vàng trong Lời Chúa và đời sống mỗi ngày.",
       openGraph: {
         images: [{ url: media.url }],
         siteName: "Jerusalem Youth",
-        title: "Sermons — Page 2 | Jerusalem Youth",
+        title: "Bài giảng — Trang 2 | Jerusalem Youth",
         type: "website",
       },
-      title: "Sermons — Page 2",
+      title: "Bài giảng — Trang 2",
       twitter: {
         card: "summary_large_image",
-        title: "Sermons — Page 2 | Jerusalem Youth",
+        title: "Bài giảng — Trang 2 | Jerusalem Youth",
       },
     });
   });

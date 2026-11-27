@@ -13,7 +13,7 @@ export function ArticlePagination({
 }: ArticlePaginationProps) {
   return (
     <Pagination
-      ariaLabel="Article pages"
+      ariaLabel="Các trang bài viết"
       basePath={basePath}
       currentPage={currentPage}
       pageCount={pageCount}

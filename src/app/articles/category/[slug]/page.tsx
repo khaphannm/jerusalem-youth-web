@@ -24,7 +24,7 @@ type ArticleCategoryPageProps = Readonly<{
 
 const categoryDescription = (category: Category) =>
   category.description ??
-  `Explore published articles and devotionals in ${category.name}.`;
+  `Khám phá các bài viết và suy ngẫm trong chuyên mục ${category.name}.`;
 
 export async function generateMetadata({
   params,
@@ -44,17 +44,17 @@ export async function generateMetadata({
 
   if (result.status === "error") {
     return {
-      description: "Browse articles and devotionals by category.",
+      description: "Khám phá bài viết và tĩnh nguyện theo chuyên mục.",
       robots: { follow: false, index: false },
-      title: "Article category",
+      title: "Chuyên mục bài viết",
     };
   }
 
   const { category, listing } = result;
   const title =
     page > 1
-      ? `${category.name} articles — Page ${page}`
-      : `${category.name} articles`;
+      ? `Bài viết: ${category.name} — Trang ${page}`
+      : `Bài viết: ${category.name}`;
   const socialTitle = `${title} | ${siteConfig.name}`;
   const description = categoryDescription(category);
   const canonical = canonicalPath(
@@ -68,7 +68,7 @@ export async function generateMetadata({
         height: socialImage.height ?? undefined,
         url: socialImage.url,
         width: socialImage.width ?? undefined,
-    }
+      }
     : undefined;
   const parentMetadata = !image ? await parent : undefined;
   const openGraphImages = image
@@ -84,6 +84,7 @@ export async function generateMetadata({
     openGraph: {
       description,
       images: openGraphImages,
+      locale: "vi_VN",
       title: socialTitle,
       type: "website",
       url: canonical,
@@ -100,30 +101,30 @@ export async function generateMetadata({
 
 function ArticleCategoryError({ slug }: Readonly<{ slug: string }>) {
   return (
-    <main className="flex-1" id="main-content" tabIndex={-1}>
+    <main className="flex-1" id="main-content" lang="vi" tabIndex={-1}>
       <Section aria-labelledby="category-error-title" tone="calm">
         <Container size="reading">
           <p className="font-label text-label font-bold uppercase text-secondary">
-            Article category
+            Chuyên mục bài viết
           </p>
           <h1
             className="motion-enter mt-5 text-balance font-display text-display font-extrabold"
             id="category-error-title"
           >
-            This category is temporarily unavailable
+            Tạm thời chưa xem được chuyên mục này
           </h1>
           <p className="mt-6 text-pretty text-body-large text-calm-foreground">
-            We could not load this category right now. Please try again or
-            return to all articles.
+            Hiện chưa tải được danh sách bài viết trong chuyên mục. Bạn vui lòng
+            thử lại hoặc xem tất cả bài viết.
           </p>
           <div className="mt-8 flex flex-wrap gap-4">
             <LinkButton
               href={`/articles/category/${encodeURIComponent(slug)}`}
             >
-              Try again
+              Thử lại
             </LinkButton>
             <LinkButton href="/articles" variant="outline">
-              Browse all articles
+              Xem tất cả bài viết
             </LinkButton>
           </div>
         </Container>
@@ -153,7 +154,7 @@ export default async function ArticleCategoryPage({
   const basePath = `/articles/category/${encodeURIComponent(category.slug)}`;
 
   return (
-    <main className="flex-1" id="main-content" tabIndex={-1}>
+    <main className="flex-1" id="main-content" lang="vi" tabIndex={-1}>
       <Section aria-labelledby="article-category-title" tone="calm">
         <Container size="wide">
           <div className="max-w-reading">
@@ -162,16 +163,16 @@ export default async function ArticleCategoryPage({
               href="/articles"
             >
               <span aria-hidden="true">←</span>
-              All articles
+              Tất cả bài viết
             </Link>
             <p className="mt-8 font-label text-label font-bold uppercase text-secondary">
-              Article category
+              Chuyên mục bài viết
             </p>
             <h1
               className="motion-enter mt-5 text-balance font-display text-display font-extrabold"
               id="article-category-title"
             >
-              {category.name} articles
+              {category.name}
             </h1>
             <p className="mt-6 whitespace-pre-line text-pretty text-body-large text-calm-foreground">
               {categoryDescription(category)}
@@ -183,13 +184,11 @@ export default async function ArticleCategoryPage({
       <Section aria-labelledby="category-articles-title" tone="white">
         <Container size="wide">
           <SectionHeading
-            description={`${listing.pagination.total} published ${
-              listing.pagination.total === 1 ? "article" : "articles"
-            } in this category, ordered newest first.`}
-            eyebrow="Read and reflect"
+            description={`${listing.pagination.total} bài viết trong chuyên mục này, mới nhất trước.`}
+            eyebrow="Đọc và suy ngẫm"
             id="category-articles-title"
             tone="white"
-            title={`Latest in ${category.name}`}
+            title={`Mới nhất trong ${category.name}`}
           />
 
           <div className="mt-10">
@@ -198,7 +197,7 @@ export default async function ArticleCategoryPage({
                 <ul className="space-y-8">
                   {articles.map((article) => (
                     <li className="motion-reveal" key={article.id}>
-                      <ArticleCard article={article} />
+                      <ArticleCard article={article} locale="vi" />
                     </li>
                   ))}
                 </ul>
@@ -212,20 +211,20 @@ export default async function ArticleCategoryPage({
               <EmptyState
                 action={
                   requestedPage > 1 ? (
-                    <LinkButton href={basePath}>View first page</LinkButton>
+                    <LinkButton href={basePath}>Về trang đầu</LinkButton>
                   ) : (
-                    <LinkButton href="/articles">Browse all articles</LinkButton>
+                    <LinkButton href="/articles">Xem tất cả bài viết</LinkButton>
                   )
                 }
                 description={
                   requestedPage > 1
-                    ? "That page does not contain any published articles. Return to the first category page to keep exploring."
-                    : `There are no published articles in ${category.name} yet. Browse all articles for more encouragement.`
+                    ? "Trang này chưa có bài viết nào được đăng. Hãy quay lại trang đầu của chuyên mục để tiếp tục khám phá."
+                    : `Hiện chưa có bài viết nào trong chuyên mục ${category.name}. Bạn có thể xem tất cả các bài viết khác.`
                 }
                 title={
                   requestedPage > 1
-                    ? "No articles on this page"
-                    : "No published articles yet"
+                    ? "Chưa có bài viết ở trang này"
+                    : "Chưa có bài viết nào trong chuyên mục này"
                 }
               />
             )}

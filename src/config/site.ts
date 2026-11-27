@@ -4,6 +4,6 @@ export type SiteConfig = Readonly<{
 }>;
 
 export const siteConfig = {
-  name: "Youth Ministry",
-  description: "Youth ministry website.",
+  name: "Jerusalem Youth",
+  description: "Cộng đồng người trẻ cùng lớn lên trong đức tin.",
 } satisfies SiteConfig;

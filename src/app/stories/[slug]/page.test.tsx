@@ -98,33 +98,33 @@ describe("StoryPage", () => {
       screen.getByRole("heading", { level: 2, name: "A new beginning" }),
     ).toBeInTheDocument();
     expect(screen.getByText("Jordan")).toBeInTheDocument();
-    expect(screen.getByText("August 31, 2026")).toHaveAttribute(
+    expect(screen.getByText("31 tháng 8, 2026")).toHaveAttribute(
       "datetime",
       story.publishedAt,
     );
     expect(
       screen.getAllByRole("img", { name: featuredImage.alternativeText }),
     ).toHaveLength(2);
-    expect(screen.queryByTitle(/on YouTube/)).not.toBeInTheDocument();
+    expect(screen.queryByTitle(/trên YouTube/)).not.toBeInTheDocument();
 
     fireEvent.click(
       screen.getByRole("button", {
-        name: "Play Finding a place to belong video",
+        name: "Phát video Finding a place to belong",
       }),
     );
 
     expect(
-      screen.getByTitle("Finding a place to belong on YouTube"),
+      screen.getByTitle("Finding a place to belong trên YouTube"),
     ).toHaveAttribute(
       "src",
       "https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=1&rel=0",
     );
 
     const nextSection = screen.getByRole("region", {
-      name: "Explore more stories",
+      name: "Khám phá thêm câu chuyện",
     });
     expect(
-      within(nextSection).getByRole("link", { name: "Browse all stories" }),
+      within(nextSection).getByRole("link", { name: "Xem tất cả câu chuyện" }),
     ).toHaveAttribute("href", "/stories");
   });
 
@@ -138,9 +138,9 @@ describe("StoryPage", () => {
 
     expect(screen.queryByText("Jordan")).not.toBeInTheDocument();
     expect(
-      screen.queryByRole("heading", { name: "Watch the story" }),
+      screen.queryByRole("heading", { name: "Xem câu chuyện qua video" }),
     ).not.toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: /Play .* video/ })).not
+    expect(screen.queryByRole("button", { name: /Phát video/ })).not
       .toBeInTheDocument();
   });
 
@@ -154,12 +154,12 @@ describe("StoryPage", () => {
     render(await StoryPage(pageProps));
 
     expect(
-      screen.getByText("This video opens on the provider's website."),
+      screen.getByText("Video này sẽ mở trên trang web của nền tảng phát video."),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("link", { name: "Watch story video" }),
+      screen.getByRole("link", { name: "Xem video câu chuyện" }),
     ).toHaveAttribute("href", externalVideoUrl);
-    expect(screen.queryByRole("button", { name: /Play .* video/ })).not
+    expect(screen.queryByRole("button", { name: /Phát video/ })).not
       .toBeInTheDocument();
   });
 
@@ -209,11 +209,11 @@ describe("StoryPage", () => {
     expect(
       screen.getByRole("heading", {
         level: 1,
-        name: "This story is temporarily unavailable",
+        name: "Tạm thời chưa xem được câu chuyện này",
       }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("link", { name: "Browse all stories" }),
+      screen.getByRole("link", { name: "Xem tất cả câu chuyện" }),
     ).toHaveAttribute("href", "/stories");
   });
 
@@ -227,7 +227,7 @@ describe("StoryPage", () => {
     loadStoryDetailMock.mockResolvedValueOnce({ status: "error" });
     await expect(generateMetadata(pageProps)).resolves.toMatchObject({
       robots: { follow: false, index: false },
-      title: "Story",
+      title: "Câu chuyện",
     });
   });
 });

@@ -22,7 +22,7 @@ type SermonsPageProps = Readonly<{
 }>;
 
 const listingDescription =
-  "Watch and listen to recent sermons from Jerusalem Youth, with biblical teaching for growing faith and everyday life.";
+  "Xem và lắng nghe những bài giảng gần đây từ Jerusalem Youth, giúp bạn vững vàng trong Lời Chúa và đời sống mỗi ngày.";
 
 export async function generateMetadata({
   searchParams,
@@ -33,7 +33,7 @@ export async function generateMetadata({
   ]);
   const page = parseSermonPage(query.page);
   const siteName = settings?.siteName ?? siteConfig.name;
-  const title = page > 1 ? `Sermons — Page ${page}` : "Sermons";
+  const title = page > 1 ? `Bài giảng — Trang ${page}` : "Bài giảng";
   const socialTitle = `${title} | ${siteName}`;
   const canonical = canonicalPath("/sermons", page);
   const socialImage =
@@ -53,6 +53,7 @@ export async function generateMetadata({
     openGraph: {
       description: listingDescription,
       images: image ? [image] : undefined,
+      locale: "vi_VN",
       siteName,
       title: socialTitle,
       type: "website",
@@ -80,22 +81,22 @@ export default async function SermonsPage({
   const sermons = listing?.items ?? [];
 
   return (
-    <main className="flex-1" id="main-content" tabIndex={-1}>
+    <main className="flex-1" id="main-content" lang="vi" tabIndex={-1}>
       <Section aria-labelledby="sermons-title" tone="surface">
         <Container size="wide">
           <div className="max-w-reading">
             <p className="font-label text-label font-bold uppercase text-primary">
-              Watch and listen
+              Xem và lắng nghe
             </p>
             <h1
               className="motion-enter mt-5 text-balance font-display text-display font-extrabold"
               id="sermons-title"
             >
-              Messages for growing faith
+              Sứ điệp nuôi dưỡng đức tin
             </h1>
             <p className="mt-6 text-pretty text-body-large text-muted">
-              Explore biblical teaching from our gatherings and carry the
-              conversation into everyday life.
+              Cùng lắng nghe Lời Chúa từ các buổi nhóm của chúng mình và áp dụng
+              vào những lựa chọn mỗi ngày.
             </p>
           </div>
         </Container>
@@ -106,15 +107,13 @@ export default async function SermonsPage({
           <SectionHeading
             description={
               listing
-                ? `${listing.pagination.total} ${
-                    listing.pagination.total === 1 ? "sermon" : "sermons"
-                  }, ordered newest first.`
-                : "Published sermons will appear here when the connection is restored."
+                ? `${listing.pagination.total} bài giảng, mới nhất trước.`
+                : "Các bài giảng đã đăng sẽ hiển thị tại đây khi kết nối được khôi phục."
             }
-            eyebrow="Recent teaching"
+            eyebrow="Bài giảng gần đây"
             id="sermon-list-title"
             tone="white"
-            title="Explore the sermons"
+            title="Khám phá các bài giảng"
           />
 
           <div className="mt-10">
@@ -123,12 +122,12 @@ export default async function SermonsPage({
                 <ul className="space-y-8">
                   {sermons.map((sermon) => (
                     <li className="motion-reveal" key={sermon.id}>
-                      <SermonCard sermon={sermon} />
+                      <SermonCard locale="vi" sermon={sermon} />
                     </li>
                   ))}
                 </ul>
                 <Pagination
-                  ariaLabel="Sermon pages"
+                  ariaLabel="Các trang bài giảng"
                   basePath="/sermons"
                   currentPage={listing?.pagination.page ?? requestedPage}
                   pageCount={listing?.pagination.pageCount ?? 0}
@@ -138,25 +137,25 @@ export default async function SermonsPage({
               <EmptyState
                 action={
                   requestedPage > 1 ? (
-                    <LinkButton href="/sermons">View first page</LinkButton>
+                    <LinkButton href="/sermons">Về trang đầu</LinkButton>
                   ) : undefined
                 }
                 description={
                   requestedPage > 1
-                    ? "That page does not contain any published sermons. Return to the beginning to keep exploring."
-                    : "New teaching will appear here after it is published."
+                    ? "Trang này chưa có bài giảng nào được đăng. Hãy quay lại trang đầu để tiếp tục khám phá."
+                    : "Các bài giảng mới sẽ xuất hiện tại đây sau khi được đăng."
                 }
                 title={
                   requestedPage > 1
-                    ? "No sermons on this page"
-                    : "New sermons are coming"
+                    ? "Chưa có bài giảng ở trang này"
+                    : "Các bài giảng mới sắp được đăng"
                 }
               />
             ) : (
               <EmptyState
-                action={<LinkButton href="/sermons">Try again</LinkButton>}
-                description="We could not load the sermons right now. Please try again in a little while."
-                title="Sermons are temporarily unavailable"
+                action={<LinkButton href="/sermons">Thử lại</LinkButton>}
+                description="Hiện chưa tải được danh sách bài giảng. Bạn vui lòng thử lại sau ít phút."
+                title="Tạm thời chưa xem được bài giảng"
               />
             )}
           </div>

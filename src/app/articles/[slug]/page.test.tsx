@@ -128,8 +128,8 @@ describe("ArticlePage", () => {
       "href",
       "/articles/category/devotional",
     );
-    expect(screen.getByText(/By Youth Team/)).toBeInTheDocument();
-    expect(screen.getByText("August 21, 2026")).toBeInTheDocument();
+    expect(screen.getByText(/Tác giả: Youth Team/)).toBeInTheDocument();
+    expect(screen.getByText("21 tháng 8, 2026")).toBeInTheDocument();
     expect(
       screen.getByText("Following Jesus starts with today."),
     ).toBeInTheDocument();
@@ -148,10 +148,10 @@ describe("ArticlePage", () => {
     expect(screen.getByText("Everyday life")).toBeInTheDocument();
 
     const nextSection = screen.getByRole("region", {
-      name: "Explore more articles",
+      name: "Khám phá thêm bài viết",
     });
     expect(
-      within(nextSection).getByRole("link", { name: "Browse all articles" }),
+      within(nextSection).getByRole("link", { name: "Xem tất cả bài viết" }),
     ).toHaveAttribute("href", "/articles");
   });
 
@@ -216,11 +216,11 @@ describe("ArticlePage", () => {
     expect(
       screen.getByRole("heading", {
         level: 1,
-        name: "This article is temporarily unavailable",
+        name: "Tạm thời chưa xem được bài viết này",
       }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("link", { name: "Browse all articles" }),
+      screen.getByRole("link", { name: "Xem tất cả bài viết" }),
     ).toHaveAttribute("href", "/articles");
   });
 
@@ -234,7 +234,7 @@ describe("ArticlePage", () => {
     loadArticleDetailMock.mockResolvedValueOnce({ status: "error" });
     await expect(generateMetadata(pageProps)).resolves.toMatchObject({
       robots: { follow: false, index: false },
-      title: "Article",
+      title: "Bài viết",
     });
   });
 });

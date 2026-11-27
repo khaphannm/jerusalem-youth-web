@@ -97,7 +97,7 @@ describe("StoriesPage", () => {
     expect(
       screen.getByRole("heading", {
         level: 1,
-        name: "Stories of faith and belonging",
+        name: "Câu chuyện về đức tin và sự gắn kết",
       }),
     ).toBeInTheDocument();
     const cards = screen.getAllByRole("article");
@@ -120,7 +120,7 @@ describe("StoriesPage", () => {
     ).toHaveAttribute("href", "/stories/learning-to-serve-together");
 
     const pagination = screen.getByRole("navigation", {
-      name: "Story pages",
+      name: "Các trang câu chuyện",
     });
     expect(within(pagination).getByText("Trang 2 / 3")).toBeInTheDocument();
     expect(within(pagination).getByRole("link", { name: /Trước/ })).toHaveAttribute(
@@ -141,9 +141,11 @@ describe("StoriesPage", () => {
 
     render(await renderPage());
 
-    expect(screen.getByText("Community stories are coming")).toBeInTheDocument();
     expect(
-      screen.queryByRole("navigation", { name: "Story pages" }),
+      screen.getByText("Những câu chuyện cộng đồng sắp được chia sẻ"),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("navigation", { name: "Các trang câu chuyện" }),
     ).not.toBeInTheDocument();
   });
 
@@ -155,8 +157,8 @@ describe("StoriesPage", () => {
 
     render(await renderPage("9"));
 
-    expect(screen.getByText("No stories on this page")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "View first page" })).toHaveAttribute(
+    expect(screen.getByText("Chưa có câu chuyện ở trang này")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Về trang đầu" })).toHaveAttribute(
       "href",
       "/stories",
     );
@@ -168,9 +170,9 @@ describe("StoriesPage", () => {
     render(await renderPage());
 
     expect(
-      screen.getByText("Stories are temporarily unavailable"),
+      screen.getByText("Tạm thời chưa xem được câu chuyện"),
     ).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Try again" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Thử lại" })).toHaveAttribute(
       "href",
       "/stories",
     );
@@ -183,17 +185,17 @@ describe("StoriesPage", () => {
       generateMetadata({ searchParams: Promise.resolve({ page: "2" }) }),
     ).resolves.toMatchObject({
       description:
-        "Read stories of faith, friendship, service, and belonging from the Jerusalem Youth community.",
+        "Đọc những câu chuyện về đức tin, tình bạn, sự phục vụ và gắn bó từ cộng đồng Jerusalem Youth.",
       openGraph: {
         images: [{ url: media.url }],
         siteName: "Jerusalem Youth",
-        title: "Stories — Page 2 | Jerusalem Youth",
+        title: "Câu chuyện — Trang 2 | Jerusalem Youth",
         type: "website",
       },
-      title: "Stories — Page 2",
+      title: "Câu chuyện — Trang 2",
       twitter: {
         card: "summary_large_image",
-        title: "Stories — Page 2 | Jerusalem Youth",
+        title: "Câu chuyện — Trang 2 | Jerusalem Youth",
       },
     });
   });

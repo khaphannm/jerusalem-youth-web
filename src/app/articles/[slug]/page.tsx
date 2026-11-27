@@ -47,9 +47,9 @@ export async function generateMetadata({
 
   if (result.status === "error") {
     return {
-      description: "Read articles and devotionals from our youth ministry.",
+      description: "Đọc các bài viết và suy ngẫm Lời Chúa từ ban thanh niên.",
       robots: { follow: false, index: false },
-      title: "Article",
+      title: "Bài viết",
     };
   }
 
@@ -66,6 +66,7 @@ export async function generateMetadata({
     openGraph: {
       description,
       images: [image],
+      locale: "vi_VN",
       publishedTime: article.publishedAt,
       title,
       type: "article",
@@ -86,24 +87,24 @@ export async function generateMetadata({
 
 function ArticleErrorState() {
   return (
-    <main className="flex-1" id="main-content" tabIndex={-1}>
+    <main className="flex-1" id="main-content" lang="vi" tabIndex={-1}>
       <Section aria-labelledby="article-error-title" tone="calm">
         <Container size="reading">
           <p className="font-label text-label font-bold uppercase text-secondary">
-            Articles
+            Bài viết
           </p>
           <h1
             className="motion-enter mt-5 text-balance font-display text-display font-extrabold"
             id="article-error-title"
           >
-            This article is temporarily unavailable
+            Tạm thời chưa xem được bài viết này
           </h1>
           <p className="mt-6 text-pretty text-body-large text-calm-foreground">
-            We could not load the article right now. Please return to the
-            article library and try again in a little while.
+            Hiện chưa tải được bài viết. Bạn vui lòng quay lại thư viện bài viết
+            và thử lại sau ít phút.
           </p>
           <div className="mt-8">
-            <LinkButton href="/articles">Browse all articles</LinkButton>
+            <LinkButton href="/articles">Xem tất cả bài viết</LinkButton>
           </div>
         </Container>
       </Section>
@@ -128,7 +129,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   const hasAuthorProfile = Boolean(article.author.avatar || article.author.bio);
 
   return (
-    <main className="flex-1" id="main-content" tabIndex={-1}>
+    <main className="flex-1" id="main-content" lang="vi" tabIndex={-1}>
       <article>
         <script
           dangerouslySetInnerHTML={{
@@ -144,10 +145,10 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
               href="/articles"
             >
               <span aria-hidden="true">←</span>
-              All articles
+              Tất cả bài viết
             </Link>
             <p className="mt-8 font-label text-label font-bold uppercase text-secondary">
-              <span className="sr-only">Category: </span>
+              <span className="sr-only">Chuyên mục: </span>
               <Link
                 className="rounded-small underline decoration-calm-foreground/30 underline-offset-4 transition-colors duration-fast ease-standard hover:text-primary motion-reduce:transition-none"
                 href={`/articles/category/${encodeURIComponent(
@@ -167,16 +168,16 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
               {article.excerpt}
             </p>
             <p className="mt-6 text-body-small text-calm-foreground">
-              By {article.author.displayName}
+              Tác giả: {article.author.displayName}
               <span aria-hidden="true"> · </span>
               <time dateTime={article.publishedAt}>
-                {formatPublicationDate(article.publishedAt)}
+                {formatPublicationDate(article.publishedAt, "vi")}
               </time>
             </p>
           </Container>
         </Section>
 
-        <Section aria-label="Article image" spacing="compact" tone="white">
+        <Section aria-label="Ảnh minh họa bài viết" spacing="compact" tone="white">
           <Container size="wide">
             <div className="motion-settle overflow-hidden rounded-large border border-border bg-surface sm:rounded-xlarge">
               <ContentImage
@@ -188,7 +189,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
           </Container>
         </Section>
 
-        <Section aria-label="Article content" tone="white">
+        <Section aria-label="Nội dung bài viết" tone="white">
           <Container size="reading">
             <RichText content={article.body} />
 
@@ -201,7 +202,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                   className="font-heading text-heading-3 font-bold"
                   id="scripture-references-title"
                 >
-                  Scripture references
+                  Câu Kinh Thánh tham khảo
                 </h2>
                 <ul className="mt-4 flex flex-wrap gap-3">
                   {article.bibleReferences.map((reference) => (
@@ -217,7 +218,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
             ) : null}
 
             {article.tags.length > 0 ? (
-              <div className="mt-8" aria-label="Article tags">
+              <div className="mt-8" aria-label="Thẻ bài viết">
                 <ul className="flex flex-wrap gap-2">
                   {article.tags.map((tag) => (
                     <li
@@ -248,7 +249,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                   ) : null}
                   <div>
                     <p className="font-label text-label font-bold uppercase text-primary">
-                      Written by
+                      Người viết
                     </p>
                     <h2
                       className="mt-2 font-heading text-heading-3 font-bold"
@@ -272,14 +273,14 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
       <Section aria-labelledby="article-next-title" tone="calm">
         <Container size="reading">
           <SectionHeading
-            description="Discover more devotionals, reflections, and stories for everyday faith."
-            eyebrow="Keep reading"
+            description="Khám phá thêm những bài tĩnh nguyện, suy ngẫm và chia sẻ cho đời sống đức tin mỗi ngày."
+            eyebrow="Đọc tiếp"
             id="article-next-title"
             tone="calm"
-            title="Explore more articles"
+            title="Khám phá thêm bài viết"
           />
           <div className="mt-8">
-            <LinkButton href="/articles">Browse all articles</LinkButton>
+            <LinkButton href="/articles">Xem tất cả bài viết</LinkButton>
           </div>
         </Container>
       </Section>

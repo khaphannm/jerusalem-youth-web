@@ -40,7 +40,7 @@ describe("Header", () => {
 
     render(await Header());
 
-    expect(screen.getByRole("link", { name: "Youth Ministry" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Jerusalem Youth" })).toHaveAttribute(
       "href",
       "/",
     );
@@ -72,7 +72,7 @@ describe("Header", () => {
 
     render(await Header());
 
-    expect(screen.getByRole("link", { name: "Youth Ministry" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Jerusalem Youth" })).toHaveAttribute(
       "href",
       "/",
     );

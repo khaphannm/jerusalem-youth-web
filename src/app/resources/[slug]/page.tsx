@@ -49,9 +49,9 @@ export async function generateMetadata({
 
   if (result.status === "error") {
     return {
-      description: "Explore practical resources from our youth ministry.",
+      description: "Khám phá các tài liệu thiết thực từ ban thanh niên.",
       robots: { follow: false, index: false },
-      title: "Resource",
+      title: "Tài liệu",
     };
   }
 
@@ -68,7 +68,7 @@ export async function generateMetadata({
         height: media.height ?? undefined,
         url: media.url,
         width: media.width ?? undefined,
-    }
+      }
     : undefined;
   const parentMetadata = !image ? await parent : undefined;
   const openGraphImages = image
@@ -84,6 +84,7 @@ export async function generateMetadata({
     openGraph: {
       description,
       images: openGraphImages,
+      locale: "vi_VN",
       title,
       type: "website",
       url: canonical,
@@ -103,24 +104,24 @@ export async function generateMetadata({
 
 function ResourceErrorState() {
   return (
-    <main className="flex-1" id="main-content" tabIndex={-1}>
+    <main className="flex-1" id="main-content" lang="vi" tabIndex={-1}>
       <Section aria-labelledby="resource-error-title" tone="surface">
         <Container size="reading">
           <p className="font-label text-label font-bold uppercase text-primary">
-            Resources
+            Tài liệu
           </p>
           <h1
             className="motion-enter mt-5 text-balance font-display text-display font-extrabold"
             id="resource-error-title"
           >
-            This resource is temporarily unavailable
+            Tạm thời chưa xem được tài liệu này
           </h1>
           <p className="mt-6 text-pretty text-body-large text-muted">
-            We could not load the resource right now. Please return to the
-            resource library and try again in a little while.
+            Hiện chưa tải được tài liệu. Bạn vui lòng quay lại thư viện tài liệu
+            và thử lại sau ít phút.
           </p>
           <div className="mt-8">
-            <LinkButton href="/resources">Browse all resources</LinkButton>
+            <LinkButton href="/resources">Xem tất cả tài liệu</LinkButton>
           </div>
         </Container>
       </Section>
@@ -144,7 +145,7 @@ export default async function ResourcePage({ params }: ResourcePageProps) {
   const source = getResourcePresentation(resource);
 
   return (
-    <main className="flex-1" id="main-content" tabIndex={-1}>
+    <main className="flex-1" id="main-content" lang="vi" tabIndex={-1}>
       <article>
         <Section aria-labelledby="resource-title" tone="surface">
           <Container size="reading">
@@ -153,7 +154,7 @@ export default async function ResourcePage({ params }: ResourcePageProps) {
               href="/resources"
             >
               <span aria-hidden="true">←</span>
-              All resources
+              Tất cả tài liệu
             </Link>
             <p className="mt-8 font-label text-label font-bold uppercase text-primary">
               {resource.category.name}
@@ -172,12 +173,12 @@ export default async function ResourcePage({ params }: ResourcePageProps) {
             <p className="mt-6 text-body-small text-muted">
               {resource.author ? (
                 <>
-                  <span>By {resource.author.displayName}</span>
+                  <span>Tác giả: {resource.author.displayName}</span>
                   <span aria-hidden="true"> · </span>
                 </>
               ) : null}
               <time dateTime={resource.publishedAt}>
-                {formatPublicationDate(resource.publishedAt)}
+                {formatPublicationDate(resource.publishedAt, "vi")}
               </time>
             </p>
           </Container>
@@ -211,12 +212,12 @@ export default async function ResourcePage({ params }: ResourcePageProps) {
                   className="mt-4 font-heading text-heading-2 font-bold"
                   id="resource-source-title"
                 >
-                  Use this resource
+                  Sử dụng tài liệu này
                 </h2>
                 <p className="mt-4 text-muted">
                   {resource.source.kind === "external"
-                    ? "This resource is hosted on another website."
-                    : "This resource is provided as a file. Your browser will decide whether it opens or saves the file."}
+                    ? "Tài liệu này được lưu trữ trên một trang web bên ngoài."
+                    : "Tài liệu này được cung cấp dưới dạng tệp tin. Trình duyệt của bạn sẽ mở hoặc tải tệp xuống."}
                 </p>
                 <div className="mt-8">
                   <LinkButton href={source.destination}>
@@ -232,14 +233,14 @@ export default async function ResourcePage({ params }: ResourcePageProps) {
       <Section aria-labelledby="resource-next-title" tone="calm">
         <Container size="reading">
           <SectionHeading
-            description="Find more practical tools for conversation, faith, and service."
-            eyebrow="Keep exploring"
+            description="Tìm thêm công cụ hữu ích cho những buổi chia sẻ, đời sống đức tin và sự phục vụ."
+            eyebrow="Khám phá thêm"
             id="resource-next-title"
             tone="calm"
-            title="Explore more resources"
+            title="Khám phá thêm tài liệu"
           />
           <div className="mt-8">
-            <LinkButton href="/resources">Browse all resources</LinkButton>
+            <LinkButton href="/resources">Xem tất cả tài liệu</LinkButton>
           </div>
         </Container>
       </Section>

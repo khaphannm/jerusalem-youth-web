@@ -38,7 +38,7 @@ export default async function RootLayout({
   );
 
   return (
-    <html className={beVietnamPro.variable} lang="en">
+    <html className={beVietnamPro.variable} lang="vi">
       <body>
         <script
           dangerouslySetInnerHTML={{

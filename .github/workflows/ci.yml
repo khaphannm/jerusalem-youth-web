@@ -31,6 +31,9 @@ jobs:
       - name: Install dependencies from lockfile
         run: npm ci
 
+      - name: Audit production dependencies
+        run: npm audit --omit=dev --audit-level=high
+
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
 
@@ -42,6 +45,9 @@ jobs:
 
       - name: Test
         run: npm test
+
+      - name: Test media worker
+        run: npm run test:media-worker
 
       - name: Build
         run: npm run build

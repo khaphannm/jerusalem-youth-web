@@ -101,11 +101,11 @@ describe("ArticleCategoryPage", () => {
     render(await ArticleCategoryPage(pageProps("2")));
 
     expect(
-      screen.getByRole("heading", { level: 1, name: "Devotional articles" }),
+      screen.getByRole("heading", { level: 1, name: "Devotional" }),
     ).toBeInTheDocument();
     expect(screen.getByText(category.description)).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { level: 2, name: "Latest in Devotional" }),
+      screen.getByRole("heading", { level: 2, name: "Mới nhất trong Devotional" }),
     ).toBeInTheDocument();
     expect(screen.getAllByRole("article")).toHaveLength(1);
     expect(
@@ -113,7 +113,7 @@ describe("ArticleCategoryPage", () => {
     ).toHaveAttribute("href", `/articles/${article.slug}`);
 
     const pagination = screen.getByRole("navigation", {
-      name: "Article pages",
+      name: "Các trang bài viết",
     });
     expect(within(pagination).getByText("Trang 2 / 3")).toBeInTheDocument();
     expect(
@@ -140,9 +140,11 @@ describe("ArticleCategoryPage", () => {
 
     render(await ArticleCategoryPage(pageProps()));
 
-    expect(screen.getByText("No published articles yet")).toBeInTheDocument();
     expect(
-      screen.getByRole("link", { name: "Browse all articles" }),
+      screen.getByText("Chưa có bài viết nào trong chuyên mục này"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: "Xem tất cả bài viết" }),
     ).toHaveAttribute("href", "/articles");
   });
 
@@ -158,9 +160,9 @@ describe("ArticleCategoryPage", () => {
 
     render(await ArticleCategoryPage(pageProps("9")));
 
-    expect(screen.getByText("No articles on this page")).toBeInTheDocument();
+    expect(screen.getByText("Chưa có bài viết ở trang này")).toBeInTheDocument();
     expect(
-      screen.getByRole("link", { name: "View first page" }),
+      screen.getByRole("link", { name: "Về trang đầu" }),
     ).toHaveAttribute("href", "/articles/category/devotional");
   });
 
@@ -181,14 +183,14 @@ describe("ArticleCategoryPage", () => {
       openGraph: {
         description: category.description,
         images: [{ url: media.url }],
-        title: "Devotional articles — Page 2 | Youth Ministry",
+        title: "Bài viết: Devotional — Trang 2 | Jerusalem Youth",
         type: "website",
       },
-      title: "Devotional articles — Page 2",
+      title: "Bài viết: Devotional — Trang 2",
       twitter: {
         card: "summary_large_image",
         images: [media.url],
-        title: "Devotional articles — Page 2 | Youth Ministry",
+        title: "Bài viết: Devotional — Trang 2 | Jerusalem Youth",
       },
     });
   });
@@ -221,10 +223,10 @@ describe("ArticleCategoryPage", () => {
     expect(
       screen.getByRole("heading", {
         level: 1,
-        name: "This category is temporarily unavailable",
+        name: "Tạm thời chưa xem được chuyên mục này",
       }),
     ).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Try again" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Thử lại" })).toHaveAttribute(
       "href",
       "/articles/category/devotional",
     );
@@ -244,7 +246,7 @@ describe("ArticleCategoryPage", () => {
       generateMetadata(pageProps(), parentMetadata),
     ).resolves.toMatchObject({
       robots: { follow: false, index: false },
-      title: "Article category",
+      title: "Chuyên mục bài viết",
     });
   });
 });

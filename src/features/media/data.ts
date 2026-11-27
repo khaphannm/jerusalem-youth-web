@@ -13,7 +13,7 @@ export const mediaPageSize = 18;
 export const maximumMediaImageWidth = 1_600;
 
 type MediaItemBase = Readonly<{
-  contextLabel: "Event" | "Sermon" | "Story";
+  contextLabel: "Sự kiện" | "Bài giảng" | "Câu chuyện";
   description: string;
   detailHref: string;
   id: string;
@@ -104,7 +104,7 @@ export function buildMediaItems({
       }
       candidates.push({
         asset: approvedAsset,
-        contextLabel: "Event",
+        contextLabel: "Sự kiện",
         description: event.summary,
         detailHref,
         id: `event:${event.id}:image:${asset.id}`,
@@ -121,7 +121,7 @@ export function buildMediaItems({
       : null;
 
     candidates.push({
-      contextLabel: "Sermon",
+      contextLabel: "Bài giảng",
       description: sermon.summary,
       detailHref: `/sermons/${encodeURIComponent(sermon.slug)}`,
       id: `sermon:${sermon.id}:video`,
@@ -141,7 +141,7 @@ export function buildMediaItems({
     if (approvedFeaturedImage) {
       candidates.push({
         asset: approvedFeaturedImage,
-        contextLabel: "Story",
+        contextLabel: "Câu chuyện",
         description: story.summary,
         detailHref,
         id: `story:${story.id}:image:${story.featuredImage.id}`,
@@ -153,7 +153,7 @@ export function buildMediaItems({
 
     if (story.videoUrl) {
       candidates.push({
-        contextLabel: "Story",
+        contextLabel: "Câu chuyện",
         description: story.summary,
         detailHref,
         id: `story:${story.id}:video`,

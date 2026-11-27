@@ -45,9 +45,9 @@ export async function generateMetadata({
 
   if (result.status === "error") {
     return {
-      description: "Read stories from our youth ministry community.",
+      description: "Đọc những câu chuyện từ cộng đồng người trẻ của chúng mình.",
       robots: { follow: false, index: false },
-      title: "Story",
+      title: "Câu chuyện",
     };
   }
 
@@ -64,6 +64,7 @@ export async function generateMetadata({
     openGraph: {
       description,
       images: [image],
+      locale: "vi_VN",
       publishedTime: story.publishedAt,
       title,
       type: "article",
@@ -84,24 +85,24 @@ export async function generateMetadata({
 
 function StoryErrorState() {
   return (
-    <main className="flex-1" id="main-content" tabIndex={-1}>
+    <main className="flex-1" id="main-content" lang="vi" tabIndex={-1}>
       <Section aria-labelledby="story-error-title" tone="calm">
         <Container size="reading">
           <p className="font-label text-label font-bold uppercase text-secondary">
-            Stories
+            Câu chuyện
           </p>
           <h1
             className="motion-enter mt-5 text-balance font-display text-display font-extrabold"
             id="story-error-title"
           >
-            This story is temporarily unavailable
+            Tạm thời chưa xem được câu chuyện này
           </h1>
           <p className="mt-6 text-pretty text-body-large text-calm-foreground">
-            We could not load the story right now. Please return to the story
-            library and try again in a little while.
+            Hiện chưa tải được câu chuyện. Bạn vui lòng quay lại thư viện câu
+            chuyện và thử lại sau ít phút.
           </p>
           <div className="mt-8">
-            <LinkButton href="/stories">Browse all stories</LinkButton>
+            <LinkButton href="/stories">Xem tất cả câu chuyện</LinkButton>
           </div>
         </Container>
       </Section>
@@ -127,7 +128,7 @@ export default async function StoryPage({ params }: StoryPageProps) {
     : null;
 
   return (
-    <main className="flex-1" id="main-content" tabIndex={-1}>
+    <main className="flex-1" id="main-content" lang="vi" tabIndex={-1}>
       <article>
         <Section aria-labelledby="story-title" tone="calm">
           <Container size="reading">
@@ -136,10 +137,10 @@ export default async function StoryPage({ params }: StoryPageProps) {
               href="/stories"
             >
               <span aria-hidden="true">←</span>
-              All stories
+              Tất cả câu chuyện
             </Link>
             <p className="mt-8 font-label text-label font-bold uppercase text-secondary">
-              Community story
+              Câu chuyện cộng đồng
             </p>
             <h1
               className="motion-enter mt-5 text-balance font-display text-display font-extrabold"
@@ -158,13 +159,13 @@ export default async function StoryPage({ params }: StoryPageProps) {
                 </>
               ) : null}
               <time dateTime={story.publishedAt}>
-                {formatPublicationDate(story.publishedAt)}
+                {formatPublicationDate(story.publishedAt, "vi")}
               </time>
             </p>
           </Container>
         </Section>
 
-        <Section aria-label="Story image" spacing="compact" tone="white">
+        <Section aria-label="Ảnh câu chuyện" spacing="compact" tone="white">
           <Container size="wide">
             <div className="motion-settle overflow-hidden rounded-large border border-border bg-surface sm:rounded-xlarge">
               <ContentImage
@@ -176,7 +177,7 @@ export default async function StoryPage({ params }: StoryPageProps) {
           </Container>
         </Section>
 
-        <Section aria-label="Story content" tone="white">
+        <Section aria-label="Nội dung câu chuyện" tone="white">
           <Container size="reading">
             <RichText content={story.body} />
           </Container>
@@ -190,23 +191,23 @@ export default async function StoryPage({ params }: StoryPageProps) {
                   className="font-heading text-heading-2 font-bold"
                   id="story-video-title"
                 >
-                  Watch the story
+                  Xem câu chuyện qua video
                 </h2>
                 <div className="mt-8 overflow-hidden rounded-large border border-border bg-background sm:rounded-xlarge">
                   {videoEmbed ? (
                     <DeferredVideoPlayer
                       contentTitle={story.title}
                       embed={videoEmbed}
-                      playLabel="Play story"
+                      playLabel="Phát video"
                       thumbnail={story.featuredImage}
                     />
                   ) : (
                     <div className="flex aspect-video flex-col items-center justify-center gap-5 bg-background p-8 text-center">
                       <p className="max-w-reading text-muted">
-                        This video opens on the provider&apos;s website.
+                        Video này sẽ mở trên trang web của nền tảng phát video.
                       </p>
                       <LinkButton href={story.videoUrl} variant="outline">
-                        Watch story video
+                        Xem video câu chuyện
                       </LinkButton>
                     </div>
                   )}
@@ -220,14 +221,14 @@ export default async function StoryPage({ params }: StoryPageProps) {
       <Section aria-labelledby="story-next-title" tone="calm">
         <Container size="reading">
           <SectionHeading
-            description="Discover more moments of faith, friendship, service, and belonging from our community."
-            eyebrow="Keep exploring"
+            description="Khám phá thêm những khoảnh khắc đức tin, tình bạn, sự phục vụ và gắn bó trong cộng đồng."
+            eyebrow="Khám phá thêm"
             id="story-next-title"
             tone="calm"
-            title="Explore more stories"
+            title="Khám phá thêm câu chuyện"
           />
           <div className="mt-8">
-            <LinkButton href="/stories">Browse all stories</LinkButton>
+            <LinkButton href="/stories">Xem tất cả câu chuyện</LinkButton>
           </div>
         </Container>
       </Section>

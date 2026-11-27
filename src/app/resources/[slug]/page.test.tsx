@@ -104,26 +104,26 @@ describe("ResourcePage", () => {
     expect(title).toBeInTheDocument();
     expect(screen.getByText(resource.description)).toBeInTheDocument();
     expect(title.closest("section")).toHaveTextContent("Guides · PDF");
-    expect(screen.getByText("By Ministry Team")).toBeInTheDocument();
-    expect(screen.getByText("August 31, 2026")).toHaveAttribute(
+    expect(screen.getByText("Tác giả: Ministry Team")).toBeInTheDocument();
+    expect(screen.getByText("31 tháng 8, 2026")).toHaveAttribute(
       "datetime",
       resource.publishedAt,
     );
     expect(
       screen.getByText(
-        "This resource is provided as a file. Your browser will decide whether it opens or saves the file.",
+        "Tài liệu này được cung cấp dưới dạng tệp tin. Trình duyệt của bạn sẽ mở hoặc tải tệp xuống.",
       ),
     ).toBeInTheDocument();
-    const sourceLink = screen.getByRole("link", { name: "Open PDF" });
+    const sourceLink = screen.getByRole("link", { name: "Mở PDF" });
     expect(sourceLink).toHaveAttribute("href", resource.source.asset.url);
     expect(sourceLink).not.toHaveAttribute("download");
     expect(sourceLink).not.toHaveAttribute("target");
 
     const nextSection = screen.getByRole("region", {
-      name: "Explore more resources",
+      name: "Khám phá thêm tài liệu",
     });
     expect(
-      within(nextSection).getByRole("link", { name: "Browse all resources" }),
+      within(nextSection).getByRole("link", { name: "Xem tất cả tài liệu" }),
     ).toHaveAttribute("href", "/resources");
   });
 
@@ -146,12 +146,12 @@ describe("ResourcePage", () => {
     render(await ResourcePage(pageProps));
 
     expect(
-      screen.getByText("This resource is hosted on another website."),
+      screen.getByText("Tài liệu này được lưu trữ trên một trang web bên ngoài."),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("link", { name: "Open external resource" }),
+      screen.getByRole("link", { name: "Mở liên kết bên ngoài" }),
     ).toHaveAttribute("href", externalResource.source.url);
-    expect(screen.queryByText(/By Ministry Team/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Tác giả: Ministry Team/)).not.toBeInTheDocument();
   });
 
   it("builds social metadata from SEO and thumbnail fields", async () => {
@@ -197,7 +197,7 @@ describe("ResourcePage", () => {
     expect(
       screen.getByRole("heading", {
         level: 1,
-        name: "This resource is temporarily unavailable",
+        name: "Tạm thời chưa xem được tài liệu này",
       }),
     ).toBeInTheDocument();
 
@@ -214,7 +214,7 @@ describe("ResourcePage", () => {
       generateMetadata(pageProps, parentMetadata),
     ).resolves.toMatchObject({
       robots: { follow: false, index: false },
-      title: "Resource",
+      title: "Tài liệu",
     });
   });
 });

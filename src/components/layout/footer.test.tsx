@@ -140,7 +140,7 @@ describe("Footer", () => {
     render(await Footer());
 
     expect(
-      screen.getByRole("link", { name: "Youth Ministry" }),
+      screen.getByRole("link", { name: "Jerusalem Youth" }),
     ).toHaveAttribute("href", "/");
     expect(
       screen.queryByRole("navigation", { name: "Explore" }),

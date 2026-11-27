@@ -24,7 +24,7 @@ export function MediaCard({ item }: Readonly<{ item: MediaItem }>) {
           <DeferredVideoPlayer
             contentTitle={item.title}
             embed={videoEmbed}
-            playLabel="Play video"
+            playLabel="Phát video"
             thumbnail={item.thumbnail}
           />
         ) : item.thumbnail ? (
@@ -37,20 +37,20 @@ export function MediaCard({ item }: Readonly<{ item: MediaItem }>) {
             />
             <div className="absolute inset-0 flex items-center justify-center bg-foreground/40 p-6">
               <LinkButton href={item.videoUrl} variant="secondary">
-                Watch video
+                Xem video
               </LinkButton>
             </div>
           </div>
         ) : (
           <div className="flex aspect-video items-center justify-center p-8 text-center text-secondary-foreground">
-            <LinkButton href={item.videoUrl}>Watch video</LinkButton>
+            <LinkButton href={item.videoUrl}>Xem video</LinkButton>
           </div>
         )}
       </div>
 
       <div className="flex flex-1 flex-col p-5 sm:p-6">
         <p className="font-label text-label font-bold uppercase text-primary">
-          {item.kind === "image" ? "Photo" : "Video"}
+          {item.kind === "image" ? "Hình ảnh" : "Video"}
           <span aria-hidden="true"> · </span>
           {item.contextLabel}
         </p>
@@ -69,7 +69,7 @@ export function MediaCard({ item }: Readonly<{ item: MediaItem }>) {
           className="mt-5 inline-flex min-h-11 w-fit items-center rounded-small py-2 font-label text-label font-bold text-primary transition-colors duration-fast ease-standard hover:text-secondary motion-reduce:transition-none"
           href={item.detailHref}
         >
-          View {item.contextLabel.toLowerCase()}
+          Xem {item.contextLabel.toLowerCase()}
           <span aria-hidden="true">→</span>
         </Link>
       </div>

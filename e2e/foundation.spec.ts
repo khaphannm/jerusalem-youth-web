@@ -119,20 +119,20 @@ test("the article listing remains useful when CMS content is empty or unavailabl
   await expect(
     page.getByRole("heading", {
       level: 1,
-      name: "Articles for everyday faith",
+      name: "Bài viết cho đời sống đức tin mỗi ngày",
     }),
   ).toBeVisible();
   await expect(
-    page.getByRole("heading", { level: 2, name: "Explore the articles" }),
+    page.getByRole("heading", { level: 2, name: "Khám phá các bài viết" }),
   ).toBeVisible();
   await expect(
     page.getByRole("heading", {
       level: 3,
-      name: /^(?:New articles are coming|Articles are temporarily unavailable)$/,
+      name: /^(?:Các bài viết mới sắp được đăng|Tạm thời chưa xem được bài viết)$/,
     }),
   ).toBeVisible();
 
-  const retryAction = page.getByRole("link", { name: "Try again" });
+  const retryAction = page.getByRole("link", { name: "Thử lại" });
   if (await retryAction.count()) {
     await expect(retryAction).toHaveAttribute("href", "/articles");
     expect((await retryAction.boundingBox())?.height).toBeGreaterThanOrEqual(
@@ -203,20 +203,20 @@ test("the sermon listing remains useful when CMS content is empty or unavailable
   await expect(
     page.getByRole("heading", {
       level: 1,
-      name: "Messages for growing faith",
+      name: "Sứ điệp nuôi dưỡng đức tin",
     }),
   ).toBeVisible();
   await expect(
-    page.getByRole("heading", { level: 2, name: "Explore the sermons" }),
+    page.getByRole("heading", { level: 2, name: "Khám phá các bài giảng" }),
   ).toBeVisible();
   await expect(
     page.getByRole("heading", {
       level: 3,
-      name: /^(?:New sermons are coming|Sermons are temporarily unavailable)$/,
+      name: /^(?:Các bài giảng mới sắp được đăng|Tạm thời chưa xem được bài giảng)$/,
     }),
   ).toBeVisible();
 
-  const retryAction = page.getByRole("link", { name: "Try again" });
+  const retryAction = page.getByRole("link", { name: "Thử lại" });
   if (await retryAction.count()) {
     await expect(retryAction).toHaveAttribute("href", "/sermons");
     expect((await retryAction.boundingBox())?.height).toBeGreaterThanOrEqual(
@@ -239,20 +239,20 @@ test("the stories listing remains useful when CMS content is empty or unavailabl
   await expect(
     page.getByRole("heading", {
       level: 1,
-      name: "Stories of faith and belonging",
+      name: "Câu chuyện về đức tin và sự gắn kết",
     }),
   ).toBeVisible();
   await expect(
-    page.getByRole("heading", { level: 2, name: "Explore the stories" }),
+    page.getByRole("heading", { level: 2, name: "Khám phá các câu chuyện" }),
   ).toBeVisible();
   await expect(
     page.getByRole("heading", {
       level: 3,
-      name: /^(?:Community stories are coming|Stories are temporarily unavailable)$/,
+      name: /^(?:Những câu chuyện cộng đồng sắp được chia sẻ|Tạm thời chưa xem được câu chuyện)$/,
     }),
   ).toBeVisible();
 
-  const retryAction = page.getByRole("link", { name: "Try again" });
+  const retryAction = page.getByRole("link", { name: "Thử lại" });
   if (await retryAction.count()) {
     await expect(retryAction).toHaveAttribute("href", "/stories");
     expect((await retryAction.boundingBox())?.height).toBeGreaterThanOrEqual(
@@ -275,16 +275,16 @@ test("the media page remains useful when published media is empty or unavailable
   await expect(
     page.getByRole("heading", {
       level: 1,
-      name: "Moments from our community",
+      name: "Những khoảnh khắc cùng nhau",
     }),
   ).toBeVisible();
   await expect(
-    page.getByRole("heading", { level: 2, name: "Explore the media" }),
+    page.getByRole("heading", { level: 2, name: "Khám phá thư viện hình ảnh" }),
   ).toBeVisible();
   await expect(
     page.getByRole("heading", {
       level: 3,
-      name: /^(?:Media moments are coming|Media is temporarily unavailable)$/,
+      name: /^(?:Thư viện hình ảnh sắp được cập nhật|Tạm thời chưa xem được hình ảnh & video)$/,
     }),
   ).toBeVisible();
 
@@ -304,16 +304,16 @@ test("the resources listing remains useful when content is empty or unavailable"
   await expect(
     page.getByRole("heading", {
       level: 1,
-      name: "Resources for everyday faith",
+      name: "Tài liệu cho đời sống đức tin mỗi ngày",
     }),
   ).toBeVisible();
   await expect(
-    page.getByRole("heading", { level: 2, name: "Explore the resources" }),
+    page.getByRole("heading", { level: 2, name: "Khám phá các tài liệu" }),
   ).toBeVisible();
   await expect(
     page.getByRole("heading", {
       level: 3,
-      name: /^(?:New resources are coming|Resources are temporarily unavailable)$/,
+      name: /^(?:Các tài liệu mới sắp được đăng|Tạm thời chưa xem được tài liệu)$/,
     }),
   ).toBeVisible();
 

@@ -22,7 +22,7 @@ type ArticlesPageProps = Readonly<{
 }>;
 
 const listingDescription =
-  "Read thoughtful articles and devotionals for following Jesus, growing in faith, and living with purpose.";
+  "Đọc những bài viết, suy ngẫm Lời Chúa và chia sẻ đời sống giúp bạn bước đi với Chúa mỗi ngày.";
 
 export async function generateMetadata({
   searchParams,
@@ -33,7 +33,7 @@ export async function generateMetadata({
   ]);
   const page = parseArticlePage(query.page);
   const siteName = settings?.siteName ?? siteConfig.name;
-  const title = page > 1 ? `Articles — Page ${page}` : "Articles";
+  const title = page > 1 ? `Bài viết — Trang ${page}` : "Bài viết";
   const socialTitle = `${title} | ${siteName}`;
   const canonical = canonicalPath("/articles", page);
   const socialImage =
@@ -53,6 +53,7 @@ export async function generateMetadata({
     openGraph: {
       description: listingDescription,
       images: image ? [image] : undefined,
+      locale: "vi_VN",
       siteName,
       title: socialTitle,
       type: "website",
@@ -80,23 +81,23 @@ export default async function ArticlesPage({
   const articles = listing?.items ?? [];
 
   return (
-    <main className="flex-1" id="main-content" tabIndex={-1}>
+    <main className="flex-1" id="main-content" lang="vi" tabIndex={-1}>
       <Section aria-labelledby="articles-title" tone="calm">
         <Container size="wide">
           <div className="max-w-reading">
             <p className="font-label text-label font-bold uppercase text-secondary">
-              Read and reflect
+              Đọc và suy ngẫm
             </p>
             <h1
               className="motion-enter mt-5 text-balance font-display text-display font-extrabold"
               id="articles-title"
             >
-              Articles for everyday faith
+              Bài viết cho đời sống đức tin mỗi ngày
             </h1>
             <p className="mt-6 text-pretty text-body-large text-calm-foreground">
-              Browse our newest devotionals, Bible reflections, and ministry
-              stories. Every article is labeled by category to help you discover
-              a topic.
+              Khám phá những bài tĩnh nguyện, suy ngẫm Kinh Thánh và chia sẻ từ
+              cộng đồng. Mỗi bài viết được gắn chuyên mục để bạn dễ dàng tìm đọc
+              theo chủ đề mình quan tâm.
             </p>
           </div>
         </Container>
@@ -107,15 +108,13 @@ export default async function ArticlesPage({
           <SectionHeading
             description={
               listing
-                ? `${listing.pagination.total} ${
-                    listing.pagination.total === 1 ? "article" : "articles"
-                  }, ordered newest first.`
-                : "Published articles will appear here when the connection is restored."
+                ? `${listing.pagination.total} bài viết, mới nhất trước.`
+                : "Các bài viết đã đăng sẽ hiển thị tại đây khi kết nối được khôi phục."
             }
-            eyebrow="Latest writing"
+            eyebrow="Bài viết mới"
             id="article-list-title"
             tone="white"
-            title="Explore the articles"
+            title="Khám phá các bài viết"
           />
 
           <div className="mt-10">
@@ -124,7 +123,7 @@ export default async function ArticlesPage({
                 <ul className="space-y-8">
                   {articles.map((article) => (
                     <li className="motion-reveal" key={article.id}>
-                      <ArticleCard article={article} />
+                      <ArticleCard article={article} locale="vi" />
                     </li>
                   ))}
                 </ul>
@@ -137,25 +136,25 @@ export default async function ArticlesPage({
               <EmptyState
                 action={
                   requestedPage > 1 ? (
-                    <LinkButton href="/articles">View first page</LinkButton>
+                    <LinkButton href="/articles">Về trang đầu</LinkButton>
                   ) : undefined
                 }
                 description={
                   requestedPage > 1
-                    ? "That page does not contain any published articles. Return to the beginning to keep exploring."
-                    : "Fresh encouragement is being prepared. New writing will appear here when it is published."
+                    ? "Trang này chưa có bài viết nào được đăng. Hãy quay lại trang đầu để tiếp tục khám phá."
+                    : "Những bài viết mới đang được chuẩn bị và sẽ sớm xuất hiện tại đây."
                 }
                 title={
                   requestedPage > 1
-                    ? "No articles on this page"
-                    : "New articles are coming"
+                    ? "Chưa có bài viết ở trang này"
+                    : "Các bài viết mới sắp được đăng"
                 }
               />
             ) : (
               <EmptyState
-                action={<LinkButton href="/articles">Try again</LinkButton>}
-                description="We could not load the articles right now. Please try again in a little while."
-                title="Articles are temporarily unavailable"
+                action={<LinkButton href="/articles">Thử lại</LinkButton>}
+                description="Hiện chưa tải được danh sách bài viết. Bạn vui lòng thử lại sau ít phút."
+                title="Tạm thời chưa xem được bài viết"
               />
             )}
           </div>

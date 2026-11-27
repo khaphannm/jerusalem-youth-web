@@ -22,7 +22,7 @@ type ResourcesPageProps = Readonly<{
 }>;
 
 const listingDescription =
-  "Find practical guides, documents, and trusted links for growing in faith and serving our community.";
+  "Tìm tài liệu hướng dẫn, sách nhỏ và các liên kết hữu ích để cùng lớn lên trong đức tin và phục vụ cộng đồng.";
 
 export async function generateMetadata({
   searchParams,
@@ -33,7 +33,7 @@ export async function generateMetadata({
   ]);
   const page = parseResourcePage(query.page);
   const siteName = settings?.siteName ?? siteConfig.name;
-  const title = page > 1 ? `Resources — Page ${page}` : "Resources";
+  const title = page > 1 ? `Tài liệu — Trang ${page}` : "Tài liệu";
   const socialTitle = `${title} | ${siteName}`;
   const canonical = canonicalPath("/resources", page);
   const socialImage =
@@ -53,6 +53,7 @@ export async function generateMetadata({
     openGraph: {
       description: listingDescription,
       images: image ? [image] : undefined,
+      locale: "vi_VN",
       siteName,
       title: socialTitle,
       type: "website",
@@ -80,22 +81,22 @@ export default async function ResourcesPage({
   const resources = listing?.items ?? [];
 
   return (
-    <main className="flex-1" id="main-content" tabIndex={-1}>
+    <main className="flex-1" id="main-content" lang="vi" tabIndex={-1}>
       <Section aria-labelledby="resources-title" tone="surface">
         <Container size="wide">
           <div className="max-w-reading">
             <p className="font-label text-label font-bold uppercase text-primary">
-              Practical support
+              Hỗ trợ thiết thực
             </p>
             <h1
               className="motion-enter mt-5 text-balance font-display text-display font-extrabold"
               id="resources-title"
             >
-              Resources for everyday faith
+              Tài liệu cho đời sống đức tin mỗi ngày
             </h1>
             <p className="mt-6 text-pretty text-body-large text-muted">
-              Explore guides, documents, and trusted links chosen to support
-              growth, conversation, and service.
+              Khám phá các tài liệu học Kinh Thánh, cẩm nang sinh hoạt và những
+              liên kết tin cậy giúp bạn trưởng thành và phục vụ.
             </p>
           </div>
         </Container>
@@ -106,15 +107,13 @@ export default async function ResourcesPage({
           <SectionHeading
             description={
               listing
-                ? `${listing.pagination.total} ${
-                    listing.pagination.total === 1 ? "resource" : "resources"
-                  }, ordered newest first.`
-                : "Published resources will appear here when the connection is restored."
+                ? `${listing.pagination.total} tài liệu, mới nhất trước.`
+                : "Các tài liệu đã đăng sẽ hiển thị tại đây khi kết nối được khôi phục."
             }
-            eyebrow="Browse the library"
+            eyebrow="Thư viện tài liệu"
             id="resource-list-title"
             tone="white"
-            title="Explore the resources"
+            title="Khám phá các tài liệu"
           />
 
           <div className="mt-10">
@@ -128,7 +127,7 @@ export default async function ResourcesPage({
                   ))}
                 </ul>
                 <Pagination
-                  ariaLabel="Resource pages"
+                  ariaLabel="Các trang tài liệu"
                   basePath="/resources"
                   currentPage={listing?.pagination.page ?? requestedPage}
                   pageCount={listing?.pagination.pageCount ?? 0}
@@ -138,25 +137,25 @@ export default async function ResourcesPage({
               <EmptyState
                 action={
                   requestedPage > 1 ? (
-                    <LinkButton href="/resources">View first page</LinkButton>
+                    <LinkButton href="/resources">Về trang đầu</LinkButton>
                   ) : undefined
                 }
                 description={
                   requestedPage > 1
-                    ? "That page does not contain any published resources. Return to the beginning to keep exploring."
-                    : "New guides and trusted links will appear here after they are published."
+                    ? "Trang này chưa có tài liệu nào được đăng. Hãy quay lại trang đầu để tiếp tục khám phá."
+                    : "Các tài liệu hướng dẫn và liên kết hữu ích sẽ xuất hiện tại đây sau khi được đăng."
                 }
                 title={
                   requestedPage > 1
-                    ? "No resources on this page"
-                    : "New resources are coming"
+                    ? "Chưa có tài liệu ở trang này"
+                    : "Các tài liệu mới sắp được đăng"
                 }
               />
             ) : (
               <EmptyState
-                action={<LinkButton href="/resources">Try again</LinkButton>}
-                description="We could not load the resources right now. Please try again in a little while."
-                title="Resources are temporarily unavailable"
+                action={<LinkButton href="/resources">Thử lại</LinkButton>}
+                description="Hiện chưa tải được danh sách tài liệu. Bạn vui lòng thử lại sau ít phút."
+                title="Tạm thời chưa xem được tài liệu"
               />
             )}
           </div>

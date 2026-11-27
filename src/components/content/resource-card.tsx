@@ -47,7 +47,7 @@ export function ResourceCard({ resource }: Readonly<{ resource: Resource }>) {
             className="inline-flex min-h-11 items-center rounded-small py-2 font-label text-label font-bold text-primary transition-colors duration-fast ease-standard hover:text-secondary motion-reduce:transition-none"
             href={detailHref}
           >
-            View details
+            Xem chi tiết
             <span aria-hidden="true">→</span>
           </Link>
           <SafeLink

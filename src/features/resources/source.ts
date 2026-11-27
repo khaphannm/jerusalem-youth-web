@@ -13,55 +13,55 @@ const getFileTypeLabel = (mimeType: string) => {
     return "PDF";
   }
   if (normalizedMimeType.startsWith("audio/")) {
-    return "Audio";
+    return "Âm thanh";
   }
   if (normalizedMimeType.startsWith("video/")) {
     return "Video";
   }
   if (normalizedMimeType.startsWith("image/")) {
-    return "Image";
+    return "Hình ảnh";
   }
   if (
     normalizedMimeType.startsWith("text/") ||
     normalizedMimeType === "application/msword" ||
     normalizedMimeType.includes("wordprocessingml")
   ) {
-    return "Document";
+    return "Tài liệu";
   }
   if (
     normalizedMimeType.includes("spreadsheet") ||
     normalizedMimeType.includes("excel")
   ) {
-    return "Spreadsheet";
+    return "Bảng tính";
   }
   if (
     normalizedMimeType.includes("presentation") ||
     normalizedMimeType.includes("powerpoint")
   ) {
-    return "Presentation";
+    return "Bài thuyết trình";
   }
   if (
     normalizedMimeType.includes("zip") ||
     normalizedMimeType.includes("compressed")
   ) {
-    return "Archive";
+    return "Tệp nén";
   }
 
-  return "File";
+  return "Tệp";
 };
 
 const getFileActionLabel = (typeLabel: string) => {
   switch (typeLabel) {
-    case "Audio":
-      return "Play audio";
-    case "Image":
-      return "View image";
+    case "Âm thanh":
+      return "Nghe âm thanh";
+    case "Hình ảnh":
+      return "Xem hình ảnh";
     case "PDF":
-      return "Open PDF";
+      return "Mở PDF";
     case "Video":
-      return "Watch video";
+      return "Xem video";
     default:
-      return `Open ${typeLabel.toLowerCase()}`;
+      return `Mở ${typeLabel.toLowerCase()}`;
   }
 };
 
@@ -70,9 +70,9 @@ export function getResourceSourcePresentation(
 ): ResourceSourcePresentation {
   if (source.kind === "external") {
     return {
-      actionLabel: "Open external resource",
+      actionLabel: "Mở liên kết bên ngoài",
       destination: source.url,
-      typeLabel: "External link",
+      typeLabel: "Liên kết bên ngoài",
     };
   }
 

@@ -38,7 +38,7 @@ const imageItem = {
   id: "event:event-1:image:image-1",
   kind: "image",
   asset: image,
-  contextLabel: "Event",
+  contextLabel: "Sự kiện",
   title: "Friday night gathering",
   description: "An evening of worship and friendship.",
   detailHref: "/events/friday-night-gathering",
@@ -48,7 +48,7 @@ const imageItem = {
 const videoItem = {
   id: "sermon:sermon-1:video",
   kind: "video",
-  contextLabel: "Sermon",
+  contextLabel: "Bài giảng",
   title: "Hope that holds",
   description: "Discover a hope that remains steady.",
   detailHref: "/sermons/hope-that-holds",
@@ -73,24 +73,24 @@ describe("MediaPage", () => {
     expect(
       screen.getByRole("heading", {
         level: 1,
-        name: "Moments from our community",
+        name: "Những khoảnh khắc cùng nhau",
       }),
     ).toBeInTheDocument();
     const cards = screen.getAllByRole("article");
     expect(cards).toHaveLength(2);
-    expect(cards[0]).toHaveTextContent("Video · Sermon");
-    expect(cards[1]).toHaveTextContent("Photo · Event");
+    expect(cards[0]).toHaveTextContent("Video · Bài giảng");
+    expect(cards[1]).toHaveTextContent("Hình ảnh · Sự kiện");
     expect(
       within(cards[1]).getByRole("img", { name: image.alternativeText }),
     ).toHaveAttribute("loading", "lazy");
-    expect(screen.queryByTitle(/on YouTube/)).not.toBeInTheDocument();
+    expect(screen.queryByTitle(/trên YouTube/)).not.toBeInTheDocument();
 
     fireEvent.click(
       within(cards[0]).getByRole("button", {
-        name: "Play Hope that holds video",
+        name: "Phát video Hope that holds",
       }),
     );
-    expect(screen.getByTitle("Hope that holds on YouTube")).toHaveAttribute(
+    expect(screen.getByTitle("Hope that holds trên YouTube")).toHaveAttribute(
       "src",
       "https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=1&rel=0",
     );
@@ -103,7 +103,9 @@ describe("MediaPage", () => {
     });
     const { rerender } = render(await MediaPage());
     expect(
-      screen.getByText("Some published media is temporarily unavailable."),
+      screen.getByText(
+        "Một phần hình ảnh hoặc video tạm thời chưa hiển thị được.",
+      ),
     ).toHaveAttribute("role", "status");
 
     loadMediaListingMock.mockResolvedValueOnce({
@@ -111,15 +113,19 @@ describe("MediaPage", () => {
       unavailableSourceCount: 0,
     });
     rerender(await MediaPage());
-    expect(screen.getByText("Media moments are coming")).toBeInTheDocument();
     expect(
-      screen.getByRole("link", { name: "Read community stories" }),
+      screen.getByText("Thư viện hình ảnh sắp được cập nhật"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: "Đọc câu chuyện cộng đồng" }),
     ).toHaveAttribute("href", "/stories");
 
     loadMediaListingMock.mockResolvedValueOnce(null);
     rerender(await MediaPage());
-    expect(screen.getByText("Media is temporarily unavailable")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Try again" })).toHaveAttribute(
+    expect(
+      screen.getByText("Tạm thời chưa xem được hình ảnh & video"),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Thử lại" })).toHaveAttribute(
       "href",
       "/media",
     );

@@ -149,7 +149,7 @@ describe("ContactPage", () => {
     expect(
       screen.getByRole("heading", {
         level: 1,
-        name: "Liên hệ Youth Ministry",
+        name: "Liên hệ Jerusalem Youth",
       }),
     ).toBeInTheDocument();
     expect(

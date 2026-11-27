@@ -45,9 +45,9 @@ export async function generateMetadata({
 
   if (result.status === "error") {
     return {
-      description: "Watch and listen to sermons from our youth ministry.",
+      description: "Xem và lắng nghe các bài giảng từ ban thanh niên.",
       robots: { follow: false, index: false },
-      title: "Sermon",
+      title: "Bài giảng",
     };
   }
 
@@ -71,6 +71,7 @@ export async function generateMetadata({
     openGraph: {
       description,
       images: openGraphImages,
+      locale: "vi_VN",
       title,
       type: "website",
       url: canonical,
@@ -90,24 +91,24 @@ export async function generateMetadata({
 
 function SermonErrorState() {
   return (
-    <main className="flex-1" id="main-content" tabIndex={-1}>
+    <main className="flex-1" id="main-content" lang="vi" tabIndex={-1}>
       <Section aria-labelledby="sermon-error-title" tone="surface">
         <Container size="reading">
           <p className="font-label text-label font-bold uppercase text-primary">
-            Sermons
+            Bài giảng
           </p>
           <h1
             className="motion-enter mt-5 text-balance font-display text-display font-extrabold"
             id="sermon-error-title"
           >
-            This sermon is temporarily unavailable
+            Tạm thời chưa xem được bài giảng này
           </h1>
           <p className="mt-6 text-pretty text-body-large text-muted">
-            We could not load the sermon right now. Please return to the sermon
-            library and try again in a little while.
+            Hiện chưa tải được bài giảng. Bạn vui lòng quay lại thư viện bài
+            giảng và thử lại sau ít phút.
           </p>
           <div className="mt-8">
-            <LinkButton href="/sermons">Browse all sermons</LinkButton>
+            <LinkButton href="/sermons">Xem tất cả bài giảng</LinkButton>
           </div>
         </Container>
       </Section>
@@ -131,7 +132,7 @@ export default async function SermonPage({ params }: SermonPageProps) {
   const videoEmbed = getExternalVideoEmbed(sermon.videoUrl);
 
   return (
-    <main className="flex-1" id="main-content" tabIndex={-1}>
+    <main className="flex-1" id="main-content" lang="vi" tabIndex={-1}>
       <article>
         <Section aria-labelledby="sermon-title" tone="secondary">
           <Container size="reading">
@@ -140,16 +141,16 @@ export default async function SermonPage({ params }: SermonPageProps) {
               href="/sermons"
             >
               <span aria-hidden="true">←</span>
-              All sermons
+              Tất cả bài giảng
             </Link>
             <p className="mt-8 font-label text-label font-bold uppercase text-calm">
               {sermon.series ? (
                 <>
-                  <span className="sr-only">Series: </span>
+                  <span className="sr-only">Loạt bài: </span>
                   {sermon.series.name}
                 </>
               ) : (
-                "Sermon"
+                "Bài giảng"
               )}
             </p>
             <h1
@@ -162,11 +163,11 @@ export default async function SermonPage({ params }: SermonPageProps) {
               {sermon.summary}
             </p>
             <p className="mt-6 text-body-small text-secondary-foreground">
-              <span className="sr-only">Speaker: </span>
+              <span className="sr-only">Diễn giả: </span>
               {sermon.speaker}
               <span aria-hidden="true"> · </span>
               <time dateTime={sermon.date}>
-                {formatPublicationDate(sermon.date)}
+                {formatPublicationDate(sermon.date, "vi")}
               </time>
             </p>
           </Container>
@@ -180,23 +181,23 @@ export default async function SermonPage({ params }: SermonPageProps) {
                   className="font-heading text-heading-2 font-bold"
                   id="sermon-video-title"
                 >
-                  Watch the sermon
+                  Xem sứ điệp
                 </h2>
                 <div className="mt-8 overflow-hidden rounded-large border border-border bg-surface sm:rounded-xlarge">
                   {videoEmbed ? (
                     <DeferredVideoPlayer
                       contentTitle={sermon.title}
                       embed={videoEmbed}
-                      playLabel="Play sermon"
+                      playLabel="Phát bài giảng"
                       thumbnail={sermon.thumbnail}
                     />
                   ) : (
                     <div className="flex aspect-video flex-col items-center justify-center gap-5 bg-surface p-8 text-center">
                       <p className="max-w-reading text-muted">
-                        This video opens on the provider&apos;s website.
+                        Video này sẽ mở trên trang web của nền tảng phát video.
                       </p>
                       <LinkButton href={sermon.videoUrl} variant="outline">
-                        Watch sermon video
+                        Xem video bài giảng
                       </LinkButton>
                     </div>
                   )}
@@ -211,29 +212,29 @@ export default async function SermonPage({ params }: SermonPageProps) {
                   className="font-heading text-heading-3 font-bold"
                   id="sermon-details-title"
                 >
-                  Message details
+                  Thông tin bài giảng
                 </h2>
                 <dl className="mt-6 space-y-6">
                   <div>
                     <dt className="font-label text-label font-bold uppercase text-primary">
-                      Speaker
+                      Diễn giả
                     </dt>
                     <dd className="mt-2 font-semibold">{sermon.speaker}</dd>
                   </div>
                   <div>
                     <dt className="font-label text-label font-bold uppercase text-primary">
-                      Date
+                      Ngày
                     </dt>
                     <dd className="mt-2 text-body-small text-muted">
                       <time dateTime={sermon.date}>
-                        {formatPublicationDate(sermon.date)}
+                        {formatPublicationDate(sermon.date, "vi")}
                       </time>
                     </dd>
                   </div>
                   {sermon.biblePassage ? (
                     <div>
                       <dt className="font-label text-label font-bold uppercase text-primary">
-                        Bible passage
+                        Phân đoạn Kinh Thánh
                       </dt>
                       <dd className="mt-2 font-semibold">
                         {sermon.biblePassage}
@@ -243,7 +244,7 @@ export default async function SermonPage({ params }: SermonPageProps) {
                   {sermon.series ? (
                     <div>
                       <dt className="font-label text-label font-bold uppercase text-primary">
-                        Series
+                        Loạt bài
                       </dt>
                       <dd className="mt-2 font-semibold">
                         {sermon.series.name}
@@ -256,12 +257,12 @@ export default async function SermonPage({ params }: SermonPageProps) {
                   <div className="mt-8 flex flex-wrap gap-3 border-t border-border pt-6">
                     {sermon.audioUrl ? (
                       <LinkButton href={sermon.audioUrl} variant="outline">
-                        Listen to audio
+                        Nghe bản thu âm
                       </LinkButton>
                     ) : null}
                     {sermon.notesUrl ? (
                       <LinkButton href={sermon.notesUrl} variant="outline">
-                        Open sermon notes
+                        Mở ghi chú bài giảng
                       </LinkButton>
                     ) : null}
                   </div>
@@ -275,14 +276,14 @@ export default async function SermonPage({ params }: SermonPageProps) {
       <Section aria-labelledby="sermon-next-title" tone="surface">
         <Container size="reading">
           <SectionHeading
-            description="Continue exploring biblical teaching from our youth gatherings."
-            eyebrow="Keep growing"
+            description="Tiếp tục khám phá những bài học Kinh Thánh từ các buổi nhóm của chúng mình."
+            eyebrow="Tiếp tục lớn lên"
             id="sermon-next-title"
             tone="surface"
-            title="Explore more sermons"
+            title="Khám phá thêm bài giảng"
           />
           <div className="mt-8">
-            <LinkButton href="/sermons">Browse all sermons</LinkButton>
+            <LinkButton href="/sermons">Xem tất cả bài giảng</LinkButton>
           </div>
         </Container>
       </Section>

@@ -22,7 +22,7 @@ type StoriesPageProps = Readonly<{
 }>;
 
 const listingDescription =
-  "Read stories of faith, friendship, service, and belonging from the Jerusalem Youth community.";
+  "Đọc những câu chuyện về đức tin, tình bạn, sự phục vụ và gắn bó từ cộng đồng Jerusalem Youth.";
 
 export async function generateMetadata({
   searchParams,
@@ -33,7 +33,7 @@ export async function generateMetadata({
   ]);
   const page = parseStoryPage(query.page);
   const siteName = settings?.siteName ?? siteConfig.name;
-  const title = page > 1 ? `Stories — Page ${page}` : "Stories";
+  const title = page > 1 ? `Câu chuyện — Trang ${page}` : "Câu chuyện";
   const socialTitle = `${title} | ${siteName}`;
   const canonical = canonicalPath("/stories", page);
   const socialImage =
@@ -53,6 +53,7 @@ export async function generateMetadata({
     openGraph: {
       description: listingDescription,
       images: image ? [image] : undefined,
+      locale: "vi_VN",
       siteName,
       title: socialTitle,
       type: "website",
@@ -78,22 +79,22 @@ export default async function StoriesPage({ searchParams }: StoriesPageProps) {
   const stories = listing?.items ?? [];
 
   return (
-    <main className="flex-1" id="main-content" tabIndex={-1}>
+    <main className="flex-1" id="main-content" lang="vi" tabIndex={-1}>
       <Section aria-labelledby="stories-title" tone="calm">
         <Container size="wide">
           <div className="max-w-reading">
             <p className="font-label text-label font-bold uppercase text-secondary">
-              Our community
+              Cộng đồng của chúng mình
             </p>
             <h1
               className="motion-enter mt-5 text-balance font-display text-display font-extrabold"
               id="stories-title"
             >
-              Stories of faith and belonging
+              Câu chuyện về đức tin và sự gắn kết
             </h1>
             <p className="mt-6 text-pretty text-body-large text-calm-foreground">
-              Discover honest moments of growth, friendship, service, and hope
-              from across our youth community.
+              Lắng nghe những chia sẻ chân thật về sự trưởng thành, tình bạn,
+              tinh thần phục vụ và niềm hy vọng trong cộng đồng người trẻ.
             </p>
           </div>
         </Container>
@@ -104,15 +105,13 @@ export default async function StoriesPage({ searchParams }: StoriesPageProps) {
           <SectionHeading
             description={
               listing
-                ? `${listing.pagination.total} ${
-                    listing.pagination.total === 1 ? "story" : "stories"
-                  }, ordered newest first.`
-                : "Published stories will appear here when the connection is restored."
+                ? `${listing.pagination.total} câu chuyện, mới nhất trước.`
+                : "Những câu chuyện đã đăng sẽ hiển thị tại đây khi kết nối được khôi phục."
             }
-            eyebrow="Lives and lessons"
+            eyebrow="Câu chuyện đời sống"
             id="story-list-title"
             tone="white"
-            title="Explore the stories"
+            title="Khám phá các câu chuyện"
           />
 
           <div className="mt-10">
@@ -127,13 +126,17 @@ export default async function StoriesPage({ searchParams }: StoriesPageProps) {
                         className={`motion-reveal ${featured ? "sm:col-span-2 lg:col-span-3" : ""}`}
                         key={story.id}
                       >
-                        <StoryCard featured={featured} story={story} />
+                        <StoryCard
+                          featured={featured}
+                          locale="vi"
+                          story={story}
+                        />
                       </li>
                     );
                   })}
                 </ul>
                 <Pagination
-                  ariaLabel="Story pages"
+                  ariaLabel="Các trang câu chuyện"
                   basePath="/stories"
                   currentPage={listing?.pagination.page ?? requestedPage}
                   pageCount={listing?.pagination.pageCount ?? 0}
@@ -143,25 +146,25 @@ export default async function StoriesPage({ searchParams }: StoriesPageProps) {
               <EmptyState
                 action={
                   requestedPage > 1 ? (
-                    <LinkButton href="/stories">View first page</LinkButton>
+                    <LinkButton href="/stories">Về trang đầu</LinkButton>
                   ) : undefined
                 }
                 description={
                   requestedPage > 1
-                    ? "That page does not contain any published stories. Return to the beginning to keep exploring."
-                    : "We are gathering community stories with care. They will appear here when they are ready."
+                    ? "Trang này chưa có câu chuyện nào được đăng. Hãy quay lại trang đầu để tiếp tục khám phá."
+                    : "Chúng mình đang ghi lại những câu chuyện cộng đồng và sẽ sớm chia sẻ tại đây."
                 }
                 title={
                   requestedPage > 1
-                    ? "No stories on this page"
-                    : "Community stories are coming"
+                    ? "Chưa có câu chuyện ở trang này"
+                    : "Những câu chuyện cộng đồng sắp được chia sẻ"
                 }
               />
             ) : (
               <EmptyState
-                action={<LinkButton href="/stories">Try again</LinkButton>}
-                description="We could not load the stories right now. Please try again in a little while."
-                title="Stories are temporarily unavailable"
+                action={<LinkButton href="/stories">Thử lại</LinkButton>}
+                description="Hiện chưa tải được danh sách câu chuyện. Bạn vui lòng thử lại sau ít phút."
+                title="Tạm thời chưa xem được câu chuyện"
               />
             )}
           </div>

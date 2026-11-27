@@ -30,14 +30,14 @@ export function DeferredVideoPlayer({
         loading="lazy"
         referrerPolicy="strict-origin-when-cross-origin"
         src={embed.embedUrl}
-        title={`${contentTitle} on ${embed.provider}`}
+        title={`${contentTitle} trên ${embed.provider}`}
       />
     );
   }
 
   return (
     <button
-      aria-label={`Play ${contentTitle} video`}
+      aria-label={`Phát video ${contentTitle}`}
       className="group relative block aspect-video w-full overflow-hidden bg-secondary text-secondary-foreground"
       onClick={() => setIsPlaying(true)}
       type="button"

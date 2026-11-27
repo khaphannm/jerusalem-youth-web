@@ -114,7 +114,7 @@ describe("ResourcesPage", () => {
     expect(
       screen.getByRole("heading", {
         level: 1,
-        name: "Resources for everyday faith",
+        name: "Tài liệu cho đời sống đức tin mỗi ngày",
       }),
     ).toBeInTheDocument();
     const cards = screen.getAllByRole("article");
@@ -128,18 +128,18 @@ describe("ResourcesPage", () => {
     ).toHaveAttribute("href", "/resources/small-group-guide");
     expect(
       within(cards[0]).getByRole("link", {
-        name: "Open PDF: Small group guide",
+        name: "Mở PDF: Small group guide",
       }),
     ).toHaveAttribute("href", fileResource.source.asset.url);
-    expect(cards[1]).toHaveTextContent("Guides · External link");
+    expect(cards[1]).toHaveTextContent("Guides · Liên kết bên ngoài");
     expect(
       within(cards[1]).getByRole("link", {
-        name: "Open external resource: Parent conversation toolkit",
+        name: "Mở liên kết bên ngoài: Parent conversation toolkit",
       }),
     ).toHaveAttribute("href", externalResource.source.url);
 
     const pagination = screen.getByRole("navigation", {
-      name: "Resource pages",
+      name: "Các trang tài liệu",
     });
     expect(within(pagination).getByText("Trang 1 / 2")).toBeInTheDocument();
   });
@@ -150,15 +150,19 @@ describe("ResourcesPage", () => {
       pagination: { page: 1, pageCount: 0, pageSize: 9, total: 0 },
     });
     const { rerender } = render(await renderPage());
-    expect(screen.getByText("New resources are coming")).toBeInTheDocument();
+    expect(
+      screen.getByText("Các tài liệu mới sắp được đăng"),
+    ).toBeInTheDocument();
 
     loadResourceListingMock.mockResolvedValueOnce({
       items: [],
       pagination: { page: 8, pageCount: 2, pageSize: 9, total: 10 },
     });
     rerender(await renderPage("8"));
-    expect(screen.getByText("No resources on this page")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "View first page" })).toHaveAttribute(
+    expect(
+      screen.getByText("Chưa có tài liệu ở trang này"),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Về trang đầu" })).toHaveAttribute(
       "href",
       "/resources",
     );
@@ -166,9 +170,9 @@ describe("ResourcesPage", () => {
     loadResourceListingMock.mockResolvedValueOnce(null);
     rerender(await renderPage());
     expect(
-      screen.getByText("Resources are temporarily unavailable"),
+      screen.getByText("Tạm thời chưa xem được tài liệu"),
     ).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Try again" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Thử lại" })).toHaveAttribute(
       "href",
       "/resources",
     );
@@ -183,9 +187,9 @@ describe("ResourcesPage", () => {
       openGraph: {
         images: [{ url: thumbnail.url }],
         siteName: "Jerusalem Youth",
-        title: "Resources — Page 2 | Jerusalem Youth",
+        title: "Tài liệu — Trang 2 | Jerusalem Youth",
       },
-      title: "Resources — Page 2",
+      title: "Tài liệu — Trang 2",
       twitter: {
         card: "summary_large_image",
         images: [thumbnail.url],

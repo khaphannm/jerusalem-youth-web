@@ -90,40 +90,40 @@ describe("SermonPage", () => {
     ).toBeInTheDocument();
     expect(screen.getByText(sermon.summary)).toBeInTheDocument();
     expect(screen.getAllByText("Ministry Team")).toHaveLength(2);
-    expect(screen.getAllByText("August 30, 2026")).toHaveLength(2);
+    expect(screen.getAllByText("30 tháng 8, 2026")).toHaveLength(2);
     expect(screen.getByText("Hebrews 6:19")).toBeInTheDocument();
     expect(screen.getAllByText("Rooted")).toHaveLength(2);
     expect(
       screen.getByRole("img", { name: thumbnail.alternativeText }),
     ).toBeInTheDocument();
-    expect(screen.queryByTitle(/on YouTube/)).not.toBeInTheDocument();
+    expect(screen.queryByTitle(/trên YouTube/)).not.toBeInTheDocument();
 
     fireEvent.click(
-      screen.getByRole("button", { name: "Play Hope that holds video" }),
+      screen.getByRole("button", { name: "Phát video Hope that holds" }),
     );
 
-    expect(screen.getByTitle("Hope that holds on YouTube")).toHaveAttribute(
+    expect(screen.getByTitle("Hope that holds trên YouTube")).toHaveAttribute(
       "src",
       "https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=1&rel=0",
     );
-    expect(screen.getByTitle("Hope that holds on YouTube")).toHaveAttribute(
+    expect(screen.getByTitle("Hope that holds trên YouTube")).toHaveAttribute(
       "loading",
       "lazy",
     );
-    expect(screen.getByRole("link", { name: "Listen to audio" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Nghe bản thu âm" })).toHaveAttribute(
       "href",
       sermon.audioUrl,
     );
-    expect(screen.getByRole("link", { name: "Open sermon notes" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Mở ghi chú bài giảng" })).toHaveAttribute(
       "href",
       sermon.notesUrl,
     );
 
     const nextSection = screen.getByRole("region", {
-      name: "Explore more sermons",
+      name: "Khám phá thêm bài giảng",
     });
     expect(
-      within(nextSection).getByRole("link", { name: "Browse all sermons" }),
+      within(nextSection).getByRole("link", { name: "Xem tất cả bài giảng" }),
     ).toHaveAttribute("href", "/sermons");
   });
 
@@ -144,15 +144,16 @@ describe("SermonPage", () => {
 
     render(await SermonPage(pageProps));
 
-    expect(screen.getByText("This video opens on the provider's website."))
-      .toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Watch sermon video" })).toHaveAttribute(
+    expect(
+      screen.getByText("Video này sẽ mở trên trang web của nền tảng phát video."),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Xem video bài giảng" })).toHaveAttribute(
       "href",
       minimalSermon.videoUrl,
     );
-    expect(screen.queryByText("Bible passage")).not.toBeInTheDocument();
-    expect(screen.queryByText("Listen to audio")).not.toBeInTheDocument();
-    expect(screen.queryByText("Open sermon notes")).not.toBeInTheDocument();
+    expect(screen.queryByText("Phân đoạn Kinh Thánh")).not.toBeInTheDocument();
+    expect(screen.queryByText("Nghe bản thu âm")).not.toBeInTheDocument();
+    expect(screen.queryByText("Mở ghi chú bài giảng")).not.toBeInTheDocument();
   });
 
   it("builds sermon social metadata from validated SEO fields", async () => {
@@ -202,11 +203,11 @@ describe("SermonPage", () => {
     expect(
       screen.getByRole("heading", {
         level: 1,
-        name: "This sermon is temporarily unavailable",
+        name: "Tạm thời chưa xem được bài giảng này",
       }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("link", { name: "Browse all sermons" }),
+      screen.getByRole("link", { name: "Xem tất cả bài giảng" }),
     ).toHaveAttribute("href", "/sermons");
   });
 
@@ -224,7 +225,7 @@ describe("SermonPage", () => {
       generateMetadata(pageProps, parentMetadata),
     ).resolves.toMatchObject({
       robots: { follow: false, index: false },
-      title: "Sermon",
+      title: "Bài giảng",
     });
   });
 });

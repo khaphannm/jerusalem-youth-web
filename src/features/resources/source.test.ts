@@ -17,16 +17,16 @@ const fileAsset = {
 
 describe("resource source presentation", () => {
   it.each([
-    ["application/pdf", "PDF", "Open PDF"],
-    ["audio/mpeg", "Audio", "Play audio"],
-    ["video/mp4", "Video", "Watch video"],
-    ["image/jpeg", "Image", "View image"],
+    ["application/pdf", "PDF", "Mở PDF"],
+    ["audio/mpeg", "Âm thanh", "Nghe âm thanh"],
+    ["video/mp4", "Video", "Xem video"],
+    ["image/jpeg", "Hình ảnh", "Xem hình ảnh"],
     [
       "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-      "Document",
-      "Open document",
+      "Tài liệu",
+      "Mở tài liệu",
     ],
-    ["application/octet-stream", "File", "Open file"],
+    ["application/octet-stream", "Tệp", "Mở tệp"],
   ])("uses the validated MIME type %s", (mimeType, typeLabel, actionLabel) => {
     const source = {
       asset: { ...fileAsset, mimeType },
@@ -47,9 +47,9 @@ describe("resource source presentation", () => {
         url: "https://partner.example.test/guide",
       }),
     ).toEqual({
-      actionLabel: "Open external resource",
+      actionLabel: "Mở liên kết bên ngoài",
       destination: "https://partner.example.test/guide",
-      typeLabel: "External link",
+      typeLabel: "Liên kết bên ngoài",
     });
   });
 });

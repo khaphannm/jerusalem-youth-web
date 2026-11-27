@@ -139,7 +139,7 @@ describe("JoinPage", () => {
     expect(
       screen.getByRole("heading", {
         level: 1,
-        name: "Tìm bước tiếp theo cùng Youth Ministry",
+        name: "Tìm bước tiếp theo cùng Jerusalem Youth",
       }),
     ).toBeInTheDocument();
     expect(
