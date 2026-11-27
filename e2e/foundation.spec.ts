@@ -20,7 +20,21 @@ test("the sitemap and robots routes expose safe crawler policy", async ({
 });
 
 test("the accessible homepage and application shell load", async ({ page }) => {
-  await page.goto("/");
+  const response = await page.goto("/");
+
+  expect(response?.headers()["x-content-type-options"]).toBe("nosniff");
+  expect(response?.headers()["referrer-policy"]).toBe(
+    "strict-origin-when-cross-origin",
+  );
+  expect(response?.headers()["x-frame-options"]).toBe("DENY");
+  expect(response?.headers()["permissions-policy"]).toContain("camera=()");
+  expect(response?.headers()["content-security-policy"]).toContain(
+    "frame-ancestors 'none'",
+  );
+  expect(response?.headers()["content-security-policy"]).toContain(
+    "https://www.youtube-nocookie.com",
+  );
+  await expect(page.locator("html")).toHaveAttribute("lang", "vi");
 
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   await expect(

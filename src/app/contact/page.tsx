@@ -106,7 +106,7 @@ export default async function ContactPage() {
                       <h3 className="font-heading text-heading-3 font-bold">
                         Email
                       </h3>
-                      <p className="mt-3 text-muted">
+                      <p className="mt-3 text-foreground">
                         Gửi thư qua ứng dụng email của bạn.
                       </p>
                       <SafeLink
@@ -124,7 +124,7 @@ export default async function ContactPage() {
                       <h3 className="font-heading text-heading-3 font-bold">
                         Điện thoại
                       </h3>
-                      <p className="mt-3 text-muted">
+                      <p className="mt-3 text-foreground">
                         Gọi bằng ứng dụng điện thoại trên thiết bị.
                       </p>
                       <SafeLink
@@ -142,7 +142,7 @@ export default async function ContactPage() {
                       <h3 className="font-heading text-heading-3 font-bold">
                         Địa chỉ
                       </h3>
-                      <p className="mt-3 text-muted">
+                      <p className="mt-3 text-foreground">
                         Địa chỉ chính thức của chúng mình.
                       </p>
                       <p className="mt-4 whitespace-pre-line text-body-large font-bold">

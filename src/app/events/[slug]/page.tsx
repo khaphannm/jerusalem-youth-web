@@ -91,7 +91,7 @@ function EventErrorState() {
     <main className="flex-1" id="main-content" lang="vi" tabIndex={-1}>
       <Section aria-labelledby="event-error-title" tone="surface">
         <Container size="reading">
-          <p className="font-label text-label font-bold uppercase text-accent">
+          <p className="font-label text-label font-bold uppercase text-primary">
             Sự kiện
           </p>
           <h1
@@ -100,7 +100,7 @@ function EventErrorState() {
           >
             Tạm thời chưa xem được sự kiện này
           </h1>
-          <p className="mt-6 text-pretty text-body-large text-muted">
+          <p className="mt-6 text-pretty text-body-large text-foreground">
             Hiện chưa tải được sự kiện. Bạn vui lòng quay lại danh sách sự kiện
             và thử lại sau ít phút.
           </p>

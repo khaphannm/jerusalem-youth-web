@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 import { validateEnvironment } from "./src/config/env";
+import { buildSecurityHeaders } from "./src/config/security-headers";
 import { resolveSiteUrl } from "./src/config/site-url";
 import { snapshotDirectory } from "./src/lib/cms/snapshot/format.ts";
 import { loadSnapshotFromDisk } from "./src/lib/cms/snapshot/load.ts";
@@ -21,8 +22,18 @@ if (snapshotMode) {
   );
 }
 
-const nextConfig: NextConfig = snapshotMode
-  ? { outputFileTracingIncludes: { "/*": [`./${snapshotDirectory}/**/*`] } }
-  : {};
+const nextConfig: NextConfig = {
+  headers() {
+    return [
+      {
+        headers: buildSecurityHeaders(process.env),
+        source: "/:path*",
+      },
+    ];
+  },
+  ...(snapshotMode
+    ? { outputFileTracingIncludes: { "/*": [`./${snapshotDirectory}/**/*`] } }
+    : {}),
+};
 
 export default nextConfig;

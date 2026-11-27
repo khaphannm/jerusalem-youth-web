@@ -116,7 +116,7 @@ function ResourceErrorState() {
           >
             Tạm thời chưa xem được tài liệu này
           </h1>
-          <p className="mt-6 text-pretty text-body-large text-muted">
+          <p className="mt-6 text-pretty text-body-large text-foreground">
             Hiện chưa tải được tài liệu. Bạn vui lòng quay lại thư viện tài liệu
             và thử lại sau ít phút.
           </p>
@@ -167,10 +167,10 @@ export default async function ResourcePage({ params }: ResourcePageProps) {
             >
               {resource.title}
             </h1>
-            <p className="mt-6 text-pretty text-body-large text-muted">
+            <p className="mt-6 text-pretty text-body-large text-foreground">
               {resource.description}
             </p>
-            <p className="mt-6 text-body-small text-muted">
+            <p className="mt-6 text-body-small text-foreground">
               {resource.author ? (
                 <>
                   <span>Tác giả: {resource.author.displayName}</span>

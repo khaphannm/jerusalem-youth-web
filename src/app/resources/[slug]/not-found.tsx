@@ -16,7 +16,7 @@ export default function ResourceNotFound() {
           >
             Không tìm thấy tài liệu
           </h1>
-          <p className="mt-6 text-pretty text-body-large text-muted">
+          <p className="mt-6 text-pretty text-body-large text-foreground">
             Tài liệu này có thể đã được chuyển hoặc chưa được đăng. Hãy xem
             thư viện tài liệu để tìm một hướng dẫn hữu ích khác.
           </p>

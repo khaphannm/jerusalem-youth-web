@@ -7,7 +7,7 @@ export default function EventNotFound() {
     <main className="flex-1" id="main-content" lang="vi" tabIndex={-1}>
       <Section aria-labelledby="event-not-found-title" tone="surface">
         <Container size="reading">
-          <p className="font-label text-label font-bold uppercase text-accent">
+          <p className="font-label text-label font-bold uppercase text-primary">
             Sự kiện
           </p>
           <h1
@@ -16,7 +16,7 @@ export default function EventNotFound() {
           >
             Không tìm thấy sự kiện
           </h1>
-          <p className="mt-6 text-pretty text-body-large text-muted">
+          <p className="mt-6 text-pretty text-body-large text-foreground">
             Sự kiện này có thể đã được chuyển hoặc chưa được đăng. Hãy xem danh
             sách sự kiện để tìm buổi gặp gỡ tiếp theo.
           </p>

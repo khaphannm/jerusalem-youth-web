@@ -16,7 +16,7 @@ export default function SermonNotFound() {
           >
             Không tìm thấy bài giảng
           </h1>
-          <p className="mt-6 text-pretty text-body-large text-muted">
+          <p className="mt-6 text-pretty text-body-large text-foreground">
             Bài giảng này có thể đã được chuyển hoặc chưa được đăng. Hãy xem
             thư viện bài giảng để tìm một sứ điệp khác.
           </p>

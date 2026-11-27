@@ -84,7 +84,7 @@ export default async function EventsPage() {
       <Section aria-labelledby="events-title" tone="surface">
         <Container size="wide">
           <div className="max-w-reading">
-            <p className="font-label text-label font-bold uppercase text-accent">
+            <p className="font-label text-label font-bold uppercase text-primary">
               Hẹn gặp bạn
             </p>
             <h1
@@ -93,7 +93,7 @@ export default async function EventsPage() {
             >
               Những buổi gặp gỡ đáng để có mặt
             </h1>
-            <p className="mt-6 text-pretty text-body-large text-muted">
+            <p className="mt-6 text-pretty text-body-large text-foreground">
               Tìm buổi gặp gỡ tiếp theo, rủ bạn bè cùng tham gia và xem lại
               những sự kiện đã qua. Thời gian hiển thị theo giờ Việt Nam.
             </p>

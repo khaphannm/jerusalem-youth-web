@@ -144,7 +144,7 @@ export default async function JoinPage() {
                 <h3 className="mt-6 font-heading text-heading-3 font-bold">
                   {step.title}
                 </h3>
-                <p className="mt-4 flex-1 text-muted">{step.description}</p>
+                <p className="mt-4 flex-1 text-foreground">{step.description}</p>
                 <Link
                   className="mt-6 inline-flex min-h-11 w-fit items-center rounded-small py-2 font-label text-label font-bold text-primary transition-colors duration-fast ease-standard hover:text-secondary motion-reduce:transition-none"
                   href={step.href}

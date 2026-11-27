@@ -258,7 +258,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                       {article.author.displayName}
                     </h2>
                     {article.author.bio ? (
-                      <p className="mt-3 whitespace-pre-line text-muted">
+                      <p className="mt-3 whitespace-pre-line text-foreground">
                         {article.author.bio}
                       </p>
                     ) : null}

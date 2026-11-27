@@ -94,7 +94,7 @@ export default async function SermonsPage({
             >
               Sứ điệp nuôi dưỡng đức tin
             </h1>
-            <p className="mt-6 text-pretty text-body-large text-muted">
+            <p className="mt-6 text-pretty text-body-large text-foreground">
               Cùng lắng nghe Lời Chúa từ các buổi nhóm của chúng mình và áp dụng
               vào những lựa chọn mỗi ngày.
             </p>

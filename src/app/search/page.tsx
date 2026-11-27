@@ -67,7 +67,7 @@ function ResultGroup({ group }: Readonly<{ group: SearchResultGroup }>) {
                   {result.title}
                 </SafeLink>
               </h4>
-              <p className="mt-3 flex-1 text-muted">{result.summary}</p>
+              <p className="mt-3 flex-1 text-foreground">{result.summary}</p>
               <SafeLink
                 className="mt-5 inline-flex min-h-11 w-fit items-center gap-2 rounded-small py-2 font-label text-label font-bold text-primary transition-colors duration-fast ease-standard hover:text-secondary motion-reduce:transition-none"
                 href={result.href}

@@ -103,7 +103,7 @@ function SermonErrorState() {
           >
             Tạm thời chưa xem được bài giảng này
           </h1>
-          <p className="mt-6 text-pretty text-body-large text-muted">
+          <p className="mt-6 text-pretty text-body-large text-foreground">
             Hiện chưa tải được bài giảng. Bạn vui lòng quay lại thư viện bài
             giảng và thử lại sau ít phút.
           </p>
@@ -193,7 +193,7 @@ export default async function SermonPage({ params }: SermonPageProps) {
                     />
                   ) : (
                     <div className="flex aspect-video flex-col items-center justify-center gap-5 bg-surface p-8 text-center">
-                      <p className="max-w-reading text-muted">
+                      <p className="max-w-reading text-foreground">
                         Video này sẽ mở trên trang web của nền tảng phát video.
                       </p>
                       <LinkButton href={sermon.videoUrl} variant="outline">

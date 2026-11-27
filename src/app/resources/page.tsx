@@ -94,7 +94,7 @@ export default async function ResourcesPage({
             >
               Tài liệu cho đời sống đức tin mỗi ngày
             </h1>
-            <p className="mt-6 text-pretty text-body-large text-muted">
+            <p className="mt-6 text-pretty text-body-large text-foreground">
               Khám phá các tài liệu học Kinh Thánh, cẩm nang sinh hoạt và những
               liên kết tin cậy giúp bạn trưởng thành và phục vụ.
             </p>

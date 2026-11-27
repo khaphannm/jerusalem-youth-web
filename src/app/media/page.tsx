@@ -82,7 +82,7 @@ export default async function MediaPage() {
               <>
                 {listing && listing.unavailableSourceCount > 0 ? (
                   <p
-                    className="mb-6 rounded-small border border-border bg-surface px-4 py-3 text-body-small text-muted"
+                    className="mb-6 rounded-small border border-border bg-surface px-4 py-3 text-body-small text-foreground"
                     role="status"
                   >
                     Một phần hình ảnh hoặc video tạm thời chưa hiển thị được.

@@ -140,5 +140,6 @@ and deleting also need a new deploy.
 - Database backups under ministry control (for example a scheduled `pg_dump`)
   and one restore rehearsal. Neon's history is not a backup policy.
 - Usage alerts on Netlify, Neon and Cloudflare.
-- Decide whether deploy previews should be public; they are not marked
-  noindex automatically.
+- Decide whether deploy previews should be public; Netlify `deploy-preview` and
+  `branch-deploy` contexts automatically send `X-Robots-Tag: noindex, nofollow`
+  and disallow crawling in `/robots.txt`.

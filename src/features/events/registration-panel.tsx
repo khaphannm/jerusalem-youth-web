@@ -25,7 +25,7 @@ export function RegistrationPanel({
       aria-labelledby="registration-title"
       className="motion-reveal rounded-large border border-border bg-surface p-6 sm:rounded-xlarge sm:p-8"
     >
-      <p className="font-label text-label font-bold uppercase text-accent">
+      <p className="font-label text-label font-bold uppercase text-primary">
         Đăng ký
       </p>
       <h2
@@ -34,9 +34,9 @@ export function RegistrationPanel({
       >
         {title}
       </h2>
-      <p className="mt-3 text-muted">{description}</p>
+      <p className="mt-3 text-foreground">{description}</p>
       {state.deadline ? (
-        <p className="mt-4 text-body-small text-muted">
+        <p className="mt-4 text-body-small text-foreground">
           {state.kind === "open" ? "Đăng ký trước " : "Hạn đăng ký: "}
           <time dateTime={state.deadline}>
             {formatEventDateTime(state.deadline, "vi")}
