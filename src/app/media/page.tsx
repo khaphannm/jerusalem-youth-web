@@ -4,6 +4,7 @@ import { MediaCard } from "@/components/content/media-card";
 import { Container } from "@/components/ui/container";
 import { EmptyState } from "@/components/ui/empty-state";
 import { LinkButton } from "@/components/ui/link-button";
+import { PageIntro } from "@/components/ui/page-intro";
 import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { siteConfig } from "@/config/site";
@@ -47,27 +48,14 @@ export default async function MediaPage() {
 
   return (
     <main className="flex-1" id="main-content" lang="vi" tabIndex={-1}>
-      <Section aria-labelledby="media-title" tone="secondary">
-        <Container size="wide">
-          <div className="max-w-reading">
-            <p className="font-label text-label font-bold uppercase text-calm">
-              Đời sống cộng đồng
-            </p>
-            <h1
-              className="motion-enter mt-5 text-balance font-display text-display font-extrabold"
-              id="media-title"
-            >
-              Những khoảnh khắc cùng nhau
-            </h1>
-            <p className="mt-6 text-pretty text-body-large text-secondary-foreground">
-              Xem lại những hình ảnh và video đáng nhớ từ các sự kiện, câu
-              chuyện và buổi chia sẻ của cộng đồng.
-            </p>
-          </div>
-        </Container>
-      </Section>
+      <PageIntro
+        description="Xem lại những hình ảnh và video đáng nhớ từ các sự kiện, câu chuyện và các buổi sinh hoạt."
+        eyebrow="Đời sống cộng đồng"
+        id="media-title"
+        title="Những khoảnh khắc cùng nhau"
+      />
 
-      <Section aria-labelledby="media-list-title" tone="white">
+      <Section aria-labelledby="media-list-title" className="pt-0" tone="white">
         <Container size="wide">
           <SectionHeading
             description="Những khoảnh khắc mới nhất từ Jerusalem Youth, sắp xếp theo thời gian cập nhật gần đây."

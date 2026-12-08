@@ -101,11 +101,11 @@ describe("EventsPage", () => {
     expect(
       screen.getByRole("heading", {
         level: 1,
-        name: "Những buổi gặp gỡ đáng để có mặt",
+        name: "Hẹn gặp bạn nhé!",
       }),
     ).toBeInTheDocument();
     expect(
-      screen.getByText(/Thời gian hiển thị theo giờ Việt Nam\.$/),
+      screen.getByText(/Bạn cũng có thể xem lại những buổi đã qua\.$/),
     ).toBeInTheDocument();
 
     const upcomingSection = screen

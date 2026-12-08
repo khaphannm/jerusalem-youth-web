@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { DeferredVideoPlayer } from "@/components/content/deferred-video-player";
@@ -7,6 +6,7 @@ import { RichText } from "@/components/content/rich-text";
 import { Container } from "@/components/ui/container";
 import { ContentImage } from "@/components/ui/content-image";
 import { LinkButton } from "@/components/ui/link-button";
+import { PageIntro } from "@/components/ui/page-intro";
 import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { loadStoryDetail } from "@/features/stories/data";
@@ -86,26 +86,16 @@ export async function generateMetadata({
 function StoryErrorState() {
   return (
     <main className="flex-1" id="main-content" lang="vi" tabIndex={-1}>
-      <Section aria-labelledby="story-error-title" tone="calm">
-        <Container size="reading">
-          <p className="font-label text-label font-bold uppercase text-secondary">
-            Câu chuyện
-          </p>
-          <h1
-            className="motion-enter mt-5 text-balance font-display text-display font-extrabold"
-            id="story-error-title"
-          >
-            Tạm thời chưa xem được câu chuyện này
-          </h1>
-          <p className="mt-6 text-pretty text-body-large text-calm-foreground">
-            Hiện chưa tải được câu chuyện. Bạn vui lòng quay lại thư viện câu
-            chuyện và thử lại sau ít phút.
-          </p>
-          <div className="mt-8">
-            <LinkButton href="/stories">Xem tất cả câu chuyện</LinkButton>
-          </div>
-        </Container>
-      </Section>
+      <PageIntro
+        description="Hiện chưa tải được câu chuyện. Bạn vui lòng quay lại thư viện câu chuyện và thử lại sau ít phút."
+        eyebrow="Câu chuyện"
+        id="story-error-title"
+        title="Tạm thời chưa xem được câu chuyện này"
+      >
+        <div className="mt-8">
+          <LinkButton href="/stories">Xem tất cả câu chuyện</LinkButton>
+        </div>
+      </PageIntro>
     </main>
   );
 }
@@ -130,42 +120,27 @@ export default async function StoryPage({ params }: StoryPageProps) {
   return (
     <main className="flex-1" id="main-content" lang="vi" tabIndex={-1}>
       <article>
-        <Section aria-labelledby="story-title" tone="calm">
-          <Container size="reading">
-            <Link
-              className="inline-flex min-h-11 items-center rounded-small py-2 font-label text-label font-bold text-secondary transition-colors duration-fast ease-standard hover:text-primary motion-reduce:transition-none"
-              href="/stories"
-            >
-              <span aria-hidden="true">←</span>
-              Tất cả câu chuyện
-            </Link>
-            <p className="mt-8 font-label text-label font-bold uppercase text-secondary">
-              Câu chuyện cộng đồng
-            </p>
-            <h1
-              className="motion-enter mt-5 text-balance font-display text-display font-extrabold"
-              id="story-title"
-            >
-              {story.title}
-            </h1>
-            <p className="mt-6 text-pretty text-body-large text-calm-foreground">
-              {story.summary}
-            </p>
-            <p className="mt-6 text-body-small text-calm-foreground">
-              {story.personDisplayName ? (
-                <>
-                  {story.personDisplayName}
-                  <span aria-hidden="true"> · </span>
-                </>
-              ) : null}
-              <time dateTime={story.publishedAt}>
-                {formatPublicationDate(story.publishedAt, "vi")}
-              </time>
-            </p>
-          </Container>
-        </Section>
+        <PageIntro
+          backLink={{ href: "/stories", label: "Tất cả câu chuyện" }}
+          description={story.summary}
+          eyebrow="Câu chuyện cộng đồng"
+          id="story-title"
+          title={story.title}
+        >
+          <p className="mt-5 max-w-reading text-body-small text-muted">
+            {story.personDisplayName ? (
+              <>
+                {story.personDisplayName}
+                <span aria-hidden="true"> · </span>
+              </>
+            ) : null}
+            <time dateTime={story.publishedAt}>
+              {formatPublicationDate(story.publishedAt, "vi")}
+            </time>
+          </p>
+        </PageIntro>
 
-        <Section aria-label="Ảnh câu chuyện" spacing="compact" tone="white">
+        <Section aria-label="Ảnh câu chuyện" spacing="compact" className="pt-0" tone="white">
           <Container size="wide">
             <div className="motion-settle overflow-hidden rounded-large border border-border bg-surface sm:rounded-xlarge">
               <ContentImage

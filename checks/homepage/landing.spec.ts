@@ -76,3 +76,29 @@ test("welcome, first image and Facebook invitation work without JavaScript", asy
   ).toBeVisible();
   await context.close();
 });
+
+test("the mobile menu opens from an icon tap and links work without JavaScript", async ({
+  browser,
+}, testInfo) => {
+  const context = await browser.newContext({
+    baseURL: testInfo.project.use.baseURL,
+    hasTouch: true,
+    isMobile: true,
+    javaScriptEnabled: false,
+    viewport: { width: 390, height: 844 },
+  });
+  const page = await context.newPage();
+  await page.goto("/about");
+
+  const menu = page.getByRole("banner").locator("summary");
+  const navigation = page.getByRole("navigation", {
+    name: "Điều hướng trên điện thoại",
+  });
+  await expect(navigation).toBeHidden();
+  await menu.locator("svg").tap();
+  await expect(navigation).toBeVisible();
+  await navigation.getByRole("link", { name: "Sự kiện" }).tap();
+  await expect(page).toHaveURL(/\/events$/);
+  await expect(navigation).toBeHidden();
+  await context.close();
+});

@@ -4,6 +4,7 @@ import { Container } from "@/components/ui/container";
 import { EmptyState } from "@/components/ui/empty-state";
 import { LinkButton } from "@/components/ui/link-button";
 import { SafeLink } from "@/components/ui/safe-link";
+import { PageIntro } from "@/components/ui/page-intro";
 import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { siteConfig } from "@/config/site";
@@ -67,27 +68,14 @@ export default async function ContactPage() {
 
   return (
     <main className="flex-1" id="main-content" lang="vi" tabIndex={-1}>
-      <Section aria-labelledby="contact-title" tone="secondary">
-        <Container size="wide">
-          <div className="max-w-reading">
-            <p className="font-label text-label font-bold uppercase text-calm">
-              Liên hệ chính thức
-            </p>
-            <h1
-              className="motion-enter mt-5 text-balance font-display text-display font-extrabold"
-              id="contact-title"
-            >
-              Liên hệ {siteName}
-            </h1>
-            <p className="mt-6 text-pretty text-body-large text-secondary-foreground">
-              Hãy dùng các kênh chính thức bên dưới. Trang này không đăng thông
-              tin cá nhân của người phụ trách và không thu thập tin nhắn.
-            </p>
-          </div>
-        </Container>
-      </Section>
+      <PageIntro
+        description="Hãy dùng các kênh chính thức bên dưới. Trang này không đăng thông tin cá nhân của người phụ trách và không thu thập tin nhắn."
+        eyebrow="Liên hệ chính thức"
+        id="contact-title"
+        title={`Liên hệ ${siteName}`}
+      />
 
-      <Section aria-labelledby="contact-channels-title" tone="white">
+      <Section aria-labelledby="contact-channels-title" className="pt-0" tone="white">
         <Container size="wide">
           <SectionHeading
             description="Chọn kênh phù hợp với câu hỏi của bạn. Liên kết email và điện thoại sẽ mở ứng dụng có sẵn trên thiết bị."

@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { RichText } from "@/components/content/rich-text";
 import { Container } from "@/components/ui/container";
 import { ContentImage } from "@/components/ui/content-image";
 import { LinkButton } from "@/components/ui/link-button";
+import { PageIntro } from "@/components/ui/page-intro";
 import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { loadEventDetail } from "@/features/events/data";
@@ -89,26 +89,16 @@ export async function generateMetadata({
 function EventErrorState() {
   return (
     <main className="flex-1" id="main-content" lang="vi" tabIndex={-1}>
-      <Section aria-labelledby="event-error-title" tone="surface">
-        <Container size="reading">
-          <p className="font-label text-label font-bold uppercase text-primary">
-            Sự kiện
-          </p>
-          <h1
-            className="motion-enter mt-5 text-balance font-display text-display font-extrabold"
-            id="event-error-title"
-          >
-            Tạm thời chưa xem được sự kiện này
-          </h1>
-          <p className="mt-6 text-pretty text-body-large text-foreground">
-            Hiện chưa tải được sự kiện. Bạn vui lòng quay lại danh sách sự kiện
-            và thử lại sau ít phút.
-          </p>
-          <div className="mt-8">
-            <LinkButton href="/events">Xem tất cả sự kiện</LinkButton>
-          </div>
-        </Container>
-      </Section>
+      <PageIntro
+        description="Hiện chưa tải được sự kiện. Bạn vui lòng quay lại danh sách sự kiện và thử lại sau ít phút."
+        eyebrow="Sự kiện"
+        id="event-error-title"
+        title="Tạm thời chưa xem được sự kiện này"
+      >
+        <div className="mt-8">
+          <LinkButton href="/events">Xem tất cả sự kiện</LinkButton>
+        </div>
+      </PageIntro>
     </main>
   );
 }
@@ -140,31 +130,15 @@ export default async function EventPage({ params }: EventPageProps) {
           type="application/ld+json"
         />
 
-        <Section aria-labelledby="event-title" tone="secondary">
-          <Container size="reading">
-            <Link
-              className="inline-flex min-h-11 items-center rounded-small py-2 font-label text-label font-bold text-calm transition-colors duration-fast ease-standard hover:text-primary-foreground motion-reduce:transition-none"
-              href="/events"
-            >
-              <span aria-hidden="true">←</span>
-              Tất cả sự kiện
-            </Link>
-            <div className="mt-8">
-              <EventStatusBadge locale="vi" status={eventStatus} />
-            </div>
-            <h1
-              className="motion-enter mt-5 text-balance font-display text-display font-extrabold"
-              id="event-title"
-            >
-              {event.title}
-            </h1>
-            <p className="mt-6 text-pretty text-body-large text-secondary-foreground">
-              {event.summary}
-            </p>
-          </Container>
-        </Section>
+        <PageIntro
+          backLink={{ href: "/events", label: "Tất cả sự kiện" }}
+          description={event.summary}
+          eyebrow={<EventStatusBadge locale="vi" status={eventStatus} />}
+          id="event-title"
+          title={event.title}
+        />
 
-        <Section aria-label="Ảnh sự kiện" spacing="compact" tone="white">
+        <Section aria-label="Ảnh sự kiện" spacing="compact" className="pt-0" tone="white">
           <Container size="wide">
             <div className="motion-settle overflow-hidden rounded-large border border-border bg-surface sm:rounded-xlarge">
               <ContentImage
@@ -296,7 +270,7 @@ export default async function EventPage({ params }: EventPageProps) {
       <Section aria-labelledby="event-next-title" tone="secondary">
         <Container size="reading">
           <SectionHeading
-            description="Tìm một buổi gặp gỡ khác và lên kế hoạch tham gia cùng cộng đồng."
+            description="Tìm một buổi gặp gỡ khác và lên kế hoạch tham gia cùng Ban thanh niên."
             eyebrow="Tiếp tục gặp gỡ"
             id="event-next-title"
             tone="secondary"

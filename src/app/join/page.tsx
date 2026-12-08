@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { Container } from "@/components/ui/container";
 import { LinkButton } from "@/components/ui/link-button";
+import { PageIntro } from "@/components/ui/page-intro";
 import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { siteConfig } from "@/config/site";
@@ -90,39 +91,27 @@ export default async function JoinPage() {
 
   return (
     <main className="flex-1" id="main-content" lang="vi" tabIndex={-1}>
-      <Section aria-labelledby="join-title" tone="secondary">
-        <Container size="wide">
-          <div className="max-w-reading">
-            <p className="font-label text-label font-bold uppercase text-calm">
-              Chào đón bạn
-            </p>
-            <h1
-              className="motion-enter mt-5 text-balance font-display text-display font-extrabold"
-              id="join-title"
-            >
-              Tìm bước tiếp theo cùng {siteName}
-            </h1>
-            <p className="mt-6 text-pretty text-body-large text-secondary-foreground">
-              Dù đây là lần đầu bạn ghé thăm hay bạn muốn tham gia nhiều hơn,
-              hãy bắt đầu từ bước phù hợp với bạn.
-            </p>
-            <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap">
-              <LinkButton href={primaryAction.url} size="large">
-                {primaryAction.label}
-              </LinkButton>
-              <LinkButton
-                href={secondaryAction.url}
-                size="large"
-                variant="secondary"
-              >
-                {secondaryAction.label}
-              </LinkButton>
-            </div>
-          </div>
-        </Container>
-      </Section>
+      <PageIntro
+        description="Dù đây là lần đầu bạn ghé thăm hay bạn muốn tham gia nhiều hơn, hãy bắt đầu từ bước phù hợp với bạn."
+        eyebrow="Chào đón bạn"
+        id="join-title"
+        title={`Tìm bước tiếp theo cùng ${siteName}`}
+      >
+        <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap">
+          <LinkButton href={primaryAction.url} size="large">
+            {primaryAction.label}
+          </LinkButton>
+          <LinkButton
+            href={secondaryAction.url}
+            size="large"
+            variant="secondary"
+          >
+            {secondaryAction.label}
+          </LinkButton>
+        </div>
+      </PageIntro>
 
-      <Section aria-labelledby="join-steps-title" tone="white">
+      <Section aria-labelledby="join-steps-title" className="pt-0" tone="white">
         <Container size="wide">
           <SectionHeading
             description="Không có một cách bắt đầu duy nhất. Đây là ba nơi đơn giản để khởi đầu."

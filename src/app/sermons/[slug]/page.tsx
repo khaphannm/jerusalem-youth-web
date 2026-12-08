@@ -1,10 +1,10 @@
 import type { Metadata, ResolvingMetadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { DeferredVideoPlayer } from "@/components/content/deferred-video-player";
 import { Container } from "@/components/ui/container";
 import { LinkButton } from "@/components/ui/link-button";
+import { PageIntro } from "@/components/ui/page-intro";
 import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { loadSermonDetail } from "@/features/sermons/data";
@@ -92,26 +92,16 @@ export async function generateMetadata({
 function SermonErrorState() {
   return (
     <main className="flex-1" id="main-content" lang="vi" tabIndex={-1}>
-      <Section aria-labelledby="sermon-error-title" tone="surface">
-        <Container size="reading">
-          <p className="font-label text-label font-bold uppercase text-primary">
-            Bài giảng
-          </p>
-          <h1
-            className="motion-enter mt-5 text-balance font-display text-display font-extrabold"
-            id="sermon-error-title"
-          >
-            Tạm thời chưa xem được bài giảng này
-          </h1>
-          <p className="mt-6 text-pretty text-body-large text-foreground">
-            Hiện chưa tải được bài giảng. Bạn vui lòng quay lại thư viện bài
-            giảng và thử lại sau ít phút.
-          </p>
-          <div className="mt-8">
-            <LinkButton href="/sermons">Xem tất cả bài giảng</LinkButton>
-          </div>
-        </Container>
-      </Section>
+      <PageIntro
+        description="Hiện chưa tải được bài giảng. Bạn vui lòng quay lại thư viện bài giảng và thử lại sau ít phút."
+        eyebrow="Bài giảng"
+        id="sermon-error-title"
+        title="Tạm thời chưa xem được bài giảng này"
+      >
+        <div className="mt-8">
+          <LinkButton href="/sermons">Xem tất cả bài giảng</LinkButton>
+        </div>
+      </PageIntro>
     </main>
   );
 }
@@ -134,46 +124,33 @@ export default async function SermonPage({ params }: SermonPageProps) {
   return (
     <main className="flex-1" id="main-content" lang="vi" tabIndex={-1}>
       <article>
-        <Section aria-labelledby="sermon-title" tone="secondary">
-          <Container size="reading">
-            <Link
-              className="inline-flex min-h-11 items-center rounded-small py-2 font-label text-label font-bold text-calm transition-colors duration-fast ease-standard hover:text-primary-foreground motion-reduce:transition-none"
-              href="/sermons"
-            >
-              <span aria-hidden="true">←</span>
-              Tất cả bài giảng
-            </Link>
-            <p className="mt-8 font-label text-label font-bold uppercase text-calm">
-              {sermon.series ? (
-                <>
-                  <span className="sr-only">Loạt bài: </span>
-                  {sermon.series.name}
-                </>
-              ) : (
-                "Bài giảng"
-              )}
-            </p>
-            <h1
-              className="motion-enter mt-5 text-balance font-display text-display font-extrabold"
-              id="sermon-title"
-            >
-              {sermon.title}
-            </h1>
-            <p className="mt-6 text-pretty text-body-large text-secondary-foreground">
-              {sermon.summary}
-            </p>
-            <p className="mt-6 text-body-small text-secondary-foreground">
-              <span className="sr-only">Diễn giả: </span>
-              {sermon.speaker}
-              <span aria-hidden="true"> · </span>
-              <time dateTime={sermon.date}>
-                {formatPublicationDate(sermon.date, "vi")}
-              </time>
-            </p>
-          </Container>
-        </Section>
+        <PageIntro
+          backLink={{ href: "/sermons", label: "Tất cả bài giảng" }}
+          description={sermon.summary}
+          eyebrow={
+            sermon.series ? (
+              <>
+                <span className="sr-only">Loạt bài: </span>
+                {sermon.series.name}
+              </>
+            ) : (
+              "Bài giảng"
+            )
+          }
+          id="sermon-title"
+          title={sermon.title}
+        >
+          <p className="mt-5 max-w-reading text-body-small text-muted">
+            <span className="sr-only">Diễn giả: </span>
+            {sermon.speaker}
+            <span aria-hidden="true"> · </span>
+            <time dateTime={sermon.date}>
+              {formatPublicationDate(sermon.date, "vi")}
+            </time>
+          </p>
+        </PageIntro>
 
-        <Section aria-labelledby="sermon-video-title" tone="white">
+        <Section aria-labelledby="sermon-video-title" className="pt-0" tone="white">
           <Container size="wide">
             <div className="grid gap-12 lg:grid-cols-[minmax(0,2fr)_minmax(18rem,1fr)]">
               <div>

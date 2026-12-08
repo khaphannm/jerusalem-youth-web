@@ -363,10 +363,16 @@ Layout:
   tiles, cards and image stages, not for small controls.
 - The site header is sticky and translucent (`background` at 85% with a
   backdrop blur). This is the only approved use of a blurred surface.
+- The mobile menu uses a native disclosure so it can open before JavaScript loads.
 
 Inner pages (listings, detail pages, Join, Contact, Search, About, 404)
 share the same language in a lighter form:
-- The page title (`h1`) uses `motion-enter`.
+- The hero label, page title, and supporting text use `motion-enter` in that
+  order. The label uses the default step, followed by `--motion-step` 1 and 2.
+- Text-led page intros use a compact white section and a semibold headline
+  that scales fluidly from 40px on phones to 64px on desktops, with 48px at
+  768px. The wider headline column gives long titles room to wrap, while the
+  supporting text and article body use a reading-width column.
 - Cards, tiles, side panels and empty states use the `large` radius on mobile
   and `xlarge` from `sm`. Small chips, inputs and buttons keep `small`.
 - Grid cards (event, story, resource, media, search result) lift 4px on hover.

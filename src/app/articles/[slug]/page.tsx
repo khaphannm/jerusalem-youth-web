@@ -6,6 +6,7 @@ import { RichText } from "@/components/content/rich-text";
 import { Container } from "@/components/ui/container";
 import { ContentImage } from "@/components/ui/content-image";
 import { LinkButton } from "@/components/ui/link-button";
+import { PageIntro } from "@/components/ui/page-intro";
 import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { loadArticleDetail } from "@/features/articles/data";
@@ -88,26 +89,16 @@ export async function generateMetadata({
 function ArticleErrorState() {
   return (
     <main className="flex-1" id="main-content" lang="vi" tabIndex={-1}>
-      <Section aria-labelledby="article-error-title" tone="calm">
-        <Container size="reading">
-          <p className="font-label text-label font-bold uppercase text-secondary">
-            Bài viết
-          </p>
-          <h1
-            className="motion-enter mt-5 text-balance font-display text-display font-extrabold"
-            id="article-error-title"
-          >
-            Tạm thời chưa xem được bài viết này
-          </h1>
-          <p className="mt-6 text-pretty text-body-large text-calm-foreground">
-            Hiện chưa tải được bài viết. Bạn vui lòng quay lại thư viện bài viết
-            và thử lại sau ít phút.
-          </p>
-          <div className="mt-8">
-            <LinkButton href="/articles">Xem tất cả bài viết</LinkButton>
-          </div>
-        </Container>
-      </Section>
+      <PageIntro
+        description="Hiện chưa tải được bài viết. Bạn vui lòng quay lại thư viện bài viết và thử lại sau ít phút."
+        eyebrow="Bài viết"
+        id="article-error-title"
+        title="Tạm thời chưa xem được bài viết này"
+      >
+        <div className="mt-8">
+          <LinkButton href="/articles">Xem tất cả bài viết</LinkButton>
+        </div>
+      </PageIntro>
     </main>
   );
 }
@@ -138,46 +129,38 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
           type="application/ld+json"
         />
 
-        <Section aria-labelledby="article-title" tone="calm">
-          <Container size="reading">
-            <Link
-              className="inline-flex min-h-11 items-center rounded-small py-2 font-label text-label font-bold text-secondary transition-colors duration-fast ease-standard hover:text-primary motion-reduce:transition-none"
-              href="/articles"
-            >
-              <span aria-hidden="true">←</span>
-              Tất cả bài viết
-            </Link>
-            <p className="mt-8 font-label text-label font-bold uppercase text-secondary">
+        <PageIntro
+          backLink={{ href: "/articles", label: "Tất cả bài viết" }}
+          description={article.excerpt}
+          eyebrow={
+            <>
               <span className="sr-only">Chuyên mục: </span>
               <Link
-                className="rounded-small underline decoration-calm-foreground/30 underline-offset-4 transition-colors duration-fast ease-standard hover:text-primary motion-reduce:transition-none"
-                href={`/articles/category/${encodeURIComponent(
-                  article.category.slug,
-                )}`}
+                className="rounded-small underline decoration-border underline-offset-4 transition-colors duration-fast ease-standard hover:text-primary motion-reduce:transition-none"
+                href={`/articles/category/${encodeURIComponent(article.category.slug)}`}
               >
                 {article.category.name}
               </Link>
-            </p>
-            <h1
-              className="motion-enter mt-5 text-balance font-display text-display font-extrabold"
-              id="article-title"
-            >
-              {article.title}
-            </h1>
-            <p className="mt-6 text-pretty text-body-large text-calm-foreground">
-              {article.excerpt}
-            </p>
-            <p className="mt-6 text-body-small text-calm-foreground">
-              Tác giả: {article.author.displayName}
-              <span aria-hidden="true"> · </span>
-              <time dateTime={article.publishedAt}>
-                {formatPublicationDate(article.publishedAt, "vi")}
-              </time>
-            </p>
-          </Container>
-        </Section>
+            </>
+          }
+          id="article-title"
+          title={article.title}
+        >
+          <p className="mt-5 max-w-reading text-body-small text-muted">
+            Tác giả: {article.author.displayName}
+            <span aria-hidden="true"> · </span>
+            <time dateTime={article.publishedAt}>
+              {formatPublicationDate(article.publishedAt, "vi")}
+            </time>
+          </p>
+        </PageIntro>
 
-        <Section aria-label="Ảnh minh họa bài viết" spacing="compact" tone="white">
+        <Section
+          aria-label="Ảnh minh họa bài viết"
+          className="pt-0"
+          spacing="compact"
+          tone="white"
+        >
           <Container size="wide">
             <div className="motion-settle overflow-hidden rounded-large border border-border bg-surface sm:rounded-xlarge">
               <ContentImage

@@ -5,6 +5,7 @@ import { Container } from "@/components/ui/container";
 import { EmptyState } from "@/components/ui/empty-state";
 import { LinkButton } from "@/components/ui/link-button";
 import { Pagination } from "@/components/ui/pagination";
+import { PageIntro } from "@/components/ui/page-intro";
 import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { siteConfig } from "@/config/site";
@@ -80,27 +81,14 @@ export default async function StoriesPage({ searchParams }: StoriesPageProps) {
 
   return (
     <main className="flex-1" id="main-content" lang="vi" tabIndex={-1}>
-      <Section aria-labelledby="stories-title" tone="calm">
-        <Container size="wide">
-          <div className="max-w-reading">
-            <p className="font-label text-label font-bold uppercase text-secondary">
-              Cộng đồng của chúng mình
-            </p>
-            <h1
-              className="motion-enter mt-5 text-balance font-display text-display font-extrabold"
-              id="stories-title"
-            >
-              Câu chuyện về đức tin và sự gắn kết
-            </h1>
-            <p className="mt-6 text-pretty text-body-large text-calm-foreground">
-              Lắng nghe những chia sẻ chân thật về sự trưởng thành, tình bạn,
-              tinh thần phục vụ và niềm hy vọng trong cộng đồng người trẻ.
-            </p>
-          </div>
-        </Container>
-      </Section>
+      <PageIntro
+        description="Lắng nghe những chia sẻ chân thật về sự trưởng thành, tình bạn, tinh thần phục vụ và niềm hy vọng trong cộng đồng người trẻ."
+        eyebrow="Cộng đồng của chúng mình"
+        id="stories-title"
+        title="Câu chuyện về đức tin và sự gắn kết"
+      />
 
-      <Section aria-labelledby="story-list-title" tone="white">
+      <Section aria-labelledby="story-list-title" className="pt-0" tone="white">
         <Container size="wide">
           <SectionHeading
             description={

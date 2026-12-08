@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Container } from "@/components/ui/container";
 import { EmptyState } from "@/components/ui/empty-state";
 import { SafeLink } from "@/components/ui/safe-link";
+import { PageIntro } from "@/components/ui/page-intro";
 import { SearchInput } from "@/components/ui/search-input";
 import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -160,27 +161,16 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
 
   return (
     <main className="flex-1" id="main-content" lang="vi" tabIndex={-1}>
-      <Section aria-labelledby="search-title" tone="secondary">
-        <Container size="wide">
-          <div className="max-w-reading">
-            <p className="font-label text-label font-bold uppercase text-calm">
-              Tìm điều bạn cần
-            </p>
-            <h1
-              className="motion-enter mt-5 text-balance font-display text-display font-extrabold"
-              id="search-title"
-            >
-              Tìm kiếm trên trang
-            </h1>
-            <p className="mt-6 text-pretty text-body-large text-secondary-foreground">
-              {searchDescription}
-            </p>
-          </div>
-          <SearchInput defaultValue={query.value} />
-        </Container>
-      </Section>
+      <PageIntro
+        description={searchDescription}
+        eyebrow="Tìm điều bạn cần"
+        id="search-title"
+        title="Tìm kiếm trên trang"
+      >
+        <SearchInput defaultValue={query.value} />
+      </PageIntro>
 
-      <Section aria-labelledby="search-results-title" tone="white">
+      <Section aria-labelledby="search-results-title" className="pt-0" tone="white">
         <Container size="wide">
           <SectionHeading
             description={resultsDescription}

@@ -58,10 +58,7 @@ describe("Header", () => {
       rel: "noopener noreferrer",
       target: "_blank",
     });
-    expect(screen.getByRole("button", { name: "Menu" })).toHaveAttribute(
-      "aria-expanded",
-      "false",
-    );
+    expect(screen.getByRole("group")).not.toHaveAttribute("open");
   });
 
   it("keeps a usable brand link when CMS navigation is unavailable", async () => {
@@ -89,36 +86,25 @@ describe("MobileNavigation", () => {
   it("exposes menu state and supports Escape and link activation", () => {
     render(<MobileNavigation items={navigationItems} />);
 
-    const menuButton = screen.getByRole("button", { name: "Menu" });
-    const panelId = menuButton.getAttribute("aria-controls");
+    const menu = screen.getByRole("group");
+    const menuLabel = within(menu).getByText("Menu");
 
-    expect(menuButton).toHaveAttribute("aria-expanded", "false");
-    expect(panelId).toBeTruthy();
-    expect(document.getElementById(panelId ?? "")).toHaveAttribute("hidden");
+    expect(menu).not.toHaveAttribute("open");
 
-    fireEvent.click(menuButton);
-
-    expect(screen.getByRole("button", { name: "Close" })).toHaveAttribute(
-      "aria-expanded",
-      "true",
-    );
-    expect(document.getElementById(panelId ?? "")).not.toHaveAttribute("hidden");
+    fireEvent.click(menuLabel);
+    expect(menu).toHaveAttribute("open");
 
     const aboutLink = screen.getByRole("link", { name: "About" });
     aboutLink.focus();
     fireEvent.keyDown(document, { key: "Escape" });
 
-    expect(menuButton).toHaveFocus();
-    expect(menuButton).toHaveAttribute("aria-expanded", "false");
-    expect(document.getElementById(panelId ?? "")).toHaveAttribute("hidden");
+    expect(menu.querySelector("summary")).toHaveFocus();
+    expect(menu).not.toHaveAttribute("open");
 
-    fireEvent.click(menuButton);
-    const reopenedAboutLink = screen.getByRole("link", { name: "About" });
-    reopenedAboutLink.addEventListener("click", (event) =>
-      event.preventDefault(),
-    );
-    fireEvent.click(reopenedAboutLink);
+    fireEvent.click(menuLabel);
+    aboutLink.addEventListener("click", (event) => event.preventDefault());
+    fireEvent.click(aboutLink);
 
-    expect(menuButton).toHaveAttribute("aria-expanded", "false");
+    expect(menu).not.toHaveAttribute("open");
   });
 });

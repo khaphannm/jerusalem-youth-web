@@ -94,9 +94,17 @@ test("the About page presents ministry identity and a clear next step", async ({
   await page.setViewportSize({ height: 844, width: 390 });
   await page.goto("/about");
 
-  await expect(
-    page.getByRole("heading", { level: 1, name: /^Giới thiệu / }),
-  ).toBeVisible();
+  const title = page.getByRole("heading", { level: 1, name: /^Giới thiệu / });
+  await expect(title).toBeVisible();
+  await expect(title).toHaveCSS("font-size", "40px");
+  await expect(title).toHaveCSS("font-weight", "600");
+  const intro = page.locator("main > section").first().locator(".motion-enter");
+  await expect(intro).toHaveCount(3);
+  await expect(intro.nth(0)).toHaveCSS("animation-delay", "0s");
+  await expect(intro.nth(1)).toHaveCSS("animation-delay", "0.09s");
+  await expect(intro.nth(2)).toHaveCSS("animation-delay", "0.18s");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(intro.nth(1)).toHaveCSS("animation-name", "none");
   await expect(
     page.getByRole("heading", {
       level: 2,
@@ -122,6 +130,9 @@ test("the About page presents ministry identity and a clear next step", async ({
       () => document.documentElement.scrollWidth <= window.innerWidth,
     ),
   ).toBe(true);
+  await page.setViewportSize({ height: 900, width: 1440 });
+  await expect(title).toHaveCSS("font-size", "64px");
+  await expect(title).toHaveCSS("width", "896px");
 });
 
 test("the article listing remains useful when CMS content is empty or unavailable", async ({
@@ -169,7 +180,7 @@ test("the event listing separates upcoming and past events on mobile", async ({
   await expect(
     page.getByRole("heading", {
       level: 1,
-      name: "Những buổi gặp gỡ đáng để có mặt",
+      name: "Hẹn gặp bạn nhé!",
     }),
   ).toBeVisible();
   await expect(

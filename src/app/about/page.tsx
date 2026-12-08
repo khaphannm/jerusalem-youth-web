@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Container } from "@/components/ui/container";
 import { EmptyState } from "@/components/ui/empty-state";
 import { LinkButton } from "@/components/ui/link-button";
+import { PageIntro } from "@/components/ui/page-intro";
 import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { siteConfig } from "@/config/site";
@@ -65,24 +66,12 @@ export default async function AboutPage() {
 
   return (
     <main className="flex-1" id="main-content" lang="vi" tabIndex={-1}>
-      <Section aria-labelledby="about-title">
-        <Container size="wide">
-          <div className="max-w-reading">
-            <p className="font-label text-label font-bold uppercase text-primary">
-              Về chúng mình
-            </p>
-            <h1
-              className="motion-enter mt-5 text-balance font-display text-display font-extrabold"
-              id="about-title"
-            >
-              Giới thiệu {siteName}
-            </h1>
-            <p className="mt-6 text-pretty text-body-large text-muted">
-              {siteDescription}
-            </p>
-          </div>
-        </Container>
-      </Section>
+      <PageIntro
+        description={siteDescription}
+        eyebrow="Về chúng mình"
+        id="about-title"
+        title={`Giới thiệu ${siteName}`}
+      />
 
       <Section aria-labelledby="purpose-title" tone="secondary">
         <Container size="wide">
