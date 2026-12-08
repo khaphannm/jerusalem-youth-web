@@ -1,11 +1,11 @@
 import type { Metadata, ResolvingMetadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { ArticleCard } from "@/components/content/article-card";
 import { Container } from "@/components/ui/container";
 import { EmptyState } from "@/components/ui/empty-state";
 import { LinkButton } from "@/components/ui/link-button";
+import { PageIntro } from "@/components/ui/page-intro";
 import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { siteConfig } from "@/config/site";
@@ -102,33 +102,23 @@ export async function generateMetadata({
 function ArticleCategoryError({ slug }: Readonly<{ slug: string }>) {
   return (
     <main className="flex-1" id="main-content" lang="vi" tabIndex={-1}>
-      <Section aria-labelledby="category-error-title" tone="calm">
-        <Container size="reading">
-          <p className="font-label text-label font-bold uppercase text-secondary">
-            Chuyên mục bài viết
-          </p>
-          <h1
-            className="motion-enter mt-5 text-balance font-display text-display font-extrabold"
-            id="category-error-title"
+      <PageIntro
+        description="Hiện chưa tải được danh sách bài viết trong chuyên mục. Bạn vui lòng thử lại hoặc xem tất cả bài viết."
+        eyebrow="Chuyên mục bài viết"
+        id="category-error-title"
+        title="Tạm thời chưa xem được chuyên mục này"
+      >
+        <div className="mt-8 flex flex-wrap gap-4">
+          <LinkButton
+            href={`/articles/category/${encodeURIComponent(slug)}`}
           >
-            Tạm thời chưa xem được chuyên mục này
-          </h1>
-          <p className="mt-6 text-pretty text-body-large text-calm-foreground">
-            Hiện chưa tải được danh sách bài viết trong chuyên mục. Bạn vui lòng
-            thử lại hoặc xem tất cả bài viết.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-4">
-            <LinkButton
-              href={`/articles/category/${encodeURIComponent(slug)}`}
-            >
-              Thử lại
-            </LinkButton>
-            <LinkButton href="/articles" variant="outline">
-              Xem tất cả bài viết
-            </LinkButton>
-          </div>
-        </Container>
-      </Section>
+            Thử lại
+          </LinkButton>
+          <LinkButton href="/articles" variant="outline">
+            Xem tất cả bài viết
+          </LinkButton>
+        </div>
+      </PageIntro>
     </main>
   );
 }
@@ -155,33 +145,19 @@ export default async function ArticleCategoryPage({
 
   return (
     <main className="flex-1" id="main-content" lang="vi" tabIndex={-1}>
-      <Section aria-labelledby="article-category-title" tone="calm">
-        <Container size="wide">
-          <div className="max-w-reading">
-            <Link
-              className="inline-flex min-h-11 items-center rounded-small py-2 font-label text-label font-bold text-secondary transition-colors duration-fast ease-standard hover:text-primary motion-reduce:transition-none"
-              href="/articles"
-            >
-              <span aria-hidden="true">←</span>
-              Tất cả bài viết
-            </Link>
-            <p className="mt-8 font-label text-label font-bold uppercase text-secondary">
-              Chuyên mục bài viết
-            </p>
-            <h1
-              className="motion-enter mt-5 text-balance font-display text-display font-extrabold"
-              id="article-category-title"
-            >
-              {category.name}
-            </h1>
-            <p className="mt-6 whitespace-pre-line text-pretty text-body-large text-calm-foreground">
-              {categoryDescription(category)}
-            </p>
-          </div>
-        </Container>
-      </Section>
+      <PageIntro
+        backLink={{ href: "/articles", label: "Tất cả bài viết" }}
+        description={
+          <span className="whitespace-pre-line">
+            {categoryDescription(category)}
+          </span>
+        }
+        eyebrow="Chuyên mục bài viết"
+        id="article-category-title"
+        title={category.name}
+      />
 
-      <Section aria-labelledby="category-articles-title" tone="white">
+      <Section aria-labelledby="category-articles-title" className="pt-0" tone="white">
         <Container size="wide">
           <SectionHeading
             description={`${listing.pagination.total} bài viết trong chuyên mục này, mới nhất trước.`}

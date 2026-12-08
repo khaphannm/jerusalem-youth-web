@@ -4,6 +4,7 @@ import { EventCard } from "@/components/content/event-card";
 import { Container } from "@/components/ui/container";
 import { EmptyState } from "@/components/ui/empty-state";
 import { LinkButton } from "@/components/ui/link-button";
+import { PageIntro } from "@/components/ui/page-intro";
 import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { siteConfig } from "@/config/site";
@@ -81,27 +82,14 @@ export default async function EventsPage() {
 
   return (
     <main className="flex-1" id="main-content" lang="vi" tabIndex={-1}>
-      <Section aria-labelledby="events-title" tone="surface">
-        <Container size="wide">
-          <div className="max-w-reading">
-            <p className="font-label text-label font-bold uppercase text-primary">
-              Hẹn gặp bạn
-            </p>
-            <h1
-              className="motion-enter mt-5 text-balance font-display text-display font-extrabold"
-              id="events-title"
-            >
-              Những buổi gặp gỡ đáng để có mặt
-            </h1>
-            <p className="mt-6 text-pretty text-body-large text-foreground">
-              Tìm buổi gặp gỡ tiếp theo, rủ bạn bè cùng tham gia và xem lại
-              những sự kiện đã qua. Thời gian hiển thị theo giờ Việt Nam.
-            </p>
-          </div>
-        </Container>
-      </Section>
+      <PageIntro
+        description="Chọn một buổi bạn muốn tham gia rồi rủ bạn bè đi cùng cho vui. Bạn cũng có thể xem lại những buổi đã qua."
+        eyebrow="Sự kiện"
+        id="events-title"
+        title="Hẹn gặp bạn nhé!"
+      />
 
-      <Section aria-labelledby="upcoming-events-list-title" tone="white">
+      <Section aria-labelledby="upcoming-events-list-title" className="pt-0" tone="white">
         <Container size="wide">
           <SectionHeading
             description={

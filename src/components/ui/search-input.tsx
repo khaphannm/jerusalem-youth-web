@@ -18,7 +18,7 @@ export function SearchInput({ defaultValue = "" }: SearchInputProps) {
       role="search"
     >
       <label
-        className="font-label text-label font-bold text-secondary-foreground"
+        className="font-label text-label font-bold text-foreground"
         htmlFor="site-search-query"
       >
         Bạn đang tìm gì?
@@ -46,7 +46,7 @@ export function SearchInput({ defaultValue = "" }: SearchInputProps) {
         </Button>
       </div>
       <p
-        className="mt-3 text-body-small text-secondary-foreground/80"
+        className="mt-3 text-body-small text-muted"
         id="site-search-help"
       >
         Nhập ít nhất {minimumSearchQueryLength} ký tự. Tìm trong bài viết, sự

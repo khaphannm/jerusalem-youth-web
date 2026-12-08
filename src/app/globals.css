@@ -121,6 +121,11 @@
   --ease-emphasized: var(--motion-ease-emphasized);
 }
 
+@utility text-page-headline {
+  font-size: clamp(2.5rem, 6.25vw, 4rem);
+  letter-spacing: var(--text-heading-2--letter-spacing);
+}
+
 @layer base {
   *,
   ::before,

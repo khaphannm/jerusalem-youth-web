@@ -5,6 +5,7 @@ import { Container } from "@/components/ui/container";
 import { EmptyState } from "@/components/ui/empty-state";
 import { LinkButton } from "@/components/ui/link-button";
 import { Pagination } from "@/components/ui/pagination";
+import { PageIntro } from "@/components/ui/page-intro";
 import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { siteConfig } from "@/config/site";
@@ -82,27 +83,14 @@ export default async function ResourcesPage({
 
   return (
     <main className="flex-1" id="main-content" lang="vi" tabIndex={-1}>
-      <Section aria-labelledby="resources-title" tone="surface">
-        <Container size="wide">
-          <div className="max-w-reading">
-            <p className="font-label text-label font-bold uppercase text-primary">
-              Hỗ trợ thiết thực
-            </p>
-            <h1
-              className="motion-enter mt-5 text-balance font-display text-display font-extrabold"
-              id="resources-title"
-            >
-              Tài liệu cho đời sống đức tin mỗi ngày
-            </h1>
-            <p className="mt-6 text-pretty text-body-large text-foreground">
-              Khám phá các tài liệu học Kinh Thánh, cẩm nang sinh hoạt và những
-              liên kết tin cậy giúp bạn trưởng thành và phục vụ.
-            </p>
-          </div>
-        </Container>
-      </Section>
+      <PageIntro
+        description="Khám phá các tài liệu học Kinh Thánh, cẩm nang sinh hoạt và những liên kết tin cậy giúp bạn trưởng thành và phục vụ."
+        eyebrow="Hỗ trợ thiết thực"
+        id="resources-title"
+        title="Tài liệu cho đời sống đức tin mỗi ngày"
+      />
 
-      <Section aria-labelledby="resource-list-title" tone="white">
+      <Section aria-labelledby="resource-list-title" className="pt-0" tone="white">
         <Container size="wide">
           <SectionHeading
             description={

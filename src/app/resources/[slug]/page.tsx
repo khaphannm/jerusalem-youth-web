@@ -1,10 +1,10 @@
 import type { Metadata, ResolvingMetadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { Container } from "@/components/ui/container";
 import { ContentImage } from "@/components/ui/content-image";
 import { LinkButton } from "@/components/ui/link-button";
+import { PageIntro } from "@/components/ui/page-intro";
 import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { loadResourceDetail } from "@/features/resources/data";
@@ -105,26 +105,16 @@ export async function generateMetadata({
 function ResourceErrorState() {
   return (
     <main className="flex-1" id="main-content" lang="vi" tabIndex={-1}>
-      <Section aria-labelledby="resource-error-title" tone="surface">
-        <Container size="reading">
-          <p className="font-label text-label font-bold uppercase text-primary">
-            Tài liệu
-          </p>
-          <h1
-            className="motion-enter mt-5 text-balance font-display text-display font-extrabold"
-            id="resource-error-title"
-          >
-            Tạm thời chưa xem được tài liệu này
-          </h1>
-          <p className="mt-6 text-pretty text-body-large text-foreground">
-            Hiện chưa tải được tài liệu. Bạn vui lòng quay lại thư viện tài liệu
-            và thử lại sau ít phút.
-          </p>
-          <div className="mt-8">
-            <LinkButton href="/resources">Xem tất cả tài liệu</LinkButton>
-          </div>
-        </Container>
-      </Section>
+      <PageIntro
+        description="Hiện chưa tải được tài liệu. Bạn vui lòng quay lại thư viện tài liệu và thử lại sau ít phút."
+        eyebrow="Tài liệu"
+        id="resource-error-title"
+        title="Tạm thời chưa xem được tài liệu này"
+      >
+        <div className="mt-8">
+          <LinkButton href="/resources">Xem tất cả tài liệu</LinkButton>
+        </div>
+      </PageIntro>
     </main>
   );
 }
@@ -147,44 +137,33 @@ export default async function ResourcePage({ params }: ResourcePageProps) {
   return (
     <main className="flex-1" id="main-content" lang="vi" tabIndex={-1}>
       <article>
-        <Section aria-labelledby="resource-title" tone="surface">
-          <Container size="reading">
-            <Link
-              className="inline-flex min-h-11 items-center rounded-small py-2 font-label text-label font-bold text-primary transition-colors duration-fast ease-standard hover:text-secondary motion-reduce:transition-none"
-              href="/resources"
-            >
-              <span aria-hidden="true">←</span>
-              Tất cả tài liệu
-            </Link>
-            <p className="mt-8 font-label text-label font-bold uppercase text-primary">
+        <PageIntro
+          backLink={{ href: "/resources", label: "Tất cả tài liệu" }}
+          description={resource.description}
+          eyebrow={
+            <>
               {resource.category.name}
               <span aria-hidden="true"> · </span>
               {source.typeLabel}
-            </p>
-            <h1
-              className="motion-enter mt-5 text-balance font-display text-display font-extrabold"
-              id="resource-title"
-            >
-              {resource.title}
-            </h1>
-            <p className="mt-6 text-pretty text-body-large text-foreground">
-              {resource.description}
-            </p>
-            <p className="mt-6 text-body-small text-foreground">
-              {resource.author ? (
-                <>
-                  <span>Tác giả: {resource.author.displayName}</span>
-                  <span aria-hidden="true"> · </span>
-                </>
-              ) : null}
-              <time dateTime={resource.publishedAt}>
-                {formatPublicationDate(resource.publishedAt, "vi")}
-              </time>
-            </p>
-          </Container>
-        </Section>
+            </>
+          }
+          id="resource-title"
+          title={resource.title}
+        >
+          <p className="mt-5 max-w-reading text-body-small text-muted">
+            {resource.author ? (
+              <>
+                <span>Tác giả: {resource.author.displayName}</span>
+                <span aria-hidden="true"> · </span>
+              </>
+            ) : null}
+            <time dateTime={resource.publishedAt}>
+              {formatPublicationDate(resource.publishedAt, "vi")}
+            </time>
+          </p>
+        </PageIntro>
 
-        <Section aria-labelledby="resource-source-title" tone="white">
+        <Section aria-labelledby="resource-source-title" className="pt-0" tone="white">
           <Container size="wide">
             <div className="grid gap-10 lg:grid-cols-[minmax(0,3fr)_minmax(18rem,2fr)] lg:items-start">
               {resource.thumbnail ? (
